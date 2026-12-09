@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Elven Archer</title>
+<title>Bladesong: Miriel's Quest</title>
 
 <style>
 /* страница — flex-контейнер, чтобы #wrapper был по центру */
@@ -136,7 +136,7 @@ const TEXT = {
       story: "История",
       level1: "Уровень 1: Ущелье скелетов",
       level2: "Уровень 2: Логово бандитов",
-      level3: "Улей жуков"
+      level3: "Уровень 3: Улей жуков"
     },
     boss: { elitra: "Элитра", necromancer: "Некромант" },
     story: {
@@ -160,7 +160,7 @@ const TEXT = {
      "Чёрная Элитра. Клан фанатиков и убийц."]
   ],
   5: [ // 006
-    [" Она сбежала вниз по лестнице, схватила оставленный у двери лук",
+    ["Она сбежала вниз по лестнице, схватила оставленный у двери лук",
      "и устремилась в лес спасать Катарину."]
   ],
   6: [ // 007
@@ -239,7 +239,7 @@ const TEXT = {
       story: "Історія",
       level1: "Рівень 1: Яр скелетів",
       level2: "Рівень 2: Лігво бандитів",
-      level3: "Вулик жуків"
+      level3: "Рівень 3: Вулик жуків"
     },
     boss: { elitra: "Елітра", necromancer: "Некромант" },
     story: {
@@ -354,7 +354,7 @@ const heartBroken = loadOneOf(['heart_broken.png']);
 /* ── images ── */
 
 // Level 2 (skeleton meadow) assets
-const bgBone = I('bg_bone_meadow.png');
+const bgBone = I('bg_bone_meadow.jpg');
 const skelWalk = [I('skel_walk_0.png'), I('skel_walk_1.png')];
 const skelShield = [I('skel_shield_0.png'), I('skel_shield_1.png')];
 const skelArcher = [I('skel_archer_0.png'), I('skel_archer_1.png')];
@@ -410,18 +410,14 @@ bossCast.groundCropH = 361;
 
 
 
-const startImg=I('StartPage.jpg'),  bgImg=I('background.png');
+const startImg=I('StartPage.jpg'),  bgImg=I('background.jpg');
 // Bandit level background
-const bgBandit = I('background_01.png');
+const bgBandit = I('background_01.jpg');
 
-const elfR=I('elf.png'), elfL=I('elf1.png');
-const elfR_taut=I('elf.png');
-const elfR_release=I('elf2.png');
-const elfL_taut=I('elf1.png');
-const elfL_release=I('elf3.png');
-// --- NEW: Elf animation frames (right-facing originals) ---
+// --- Elf animation frames (right-facing originals) ---
 const elfWalk = [I('elf001.png'), I('elf002.png'), I('elf003.png'), I('elf004.png')];
 const elfShoot = [I('elf_shoot_00.png'), I('elf_shoot_01.png')];
+const elfR = elfWalk[0], elfL = elfWalk[0];
 const WALK_FPS = 8; // frames per second for walk cycle
 
 // animation state
@@ -477,17 +473,15 @@ function drawElfAnimated(){
 }
 
 function IStory(n){
+  if(n === 8) return null; // StoryPage008 is intentionally skipped
   const id = String(n).padStart(3,'0');
-  const ext = n>=9 ? 'jpg' : 'png';
-  const img = I(`StoryPage${id}.${ext}`);
-  img.onerror = ()=>{ img.onerror=null; img.src = `StoryPage${id}.${ext==='jpg'?'png':'jpg'}`; };
-  return img;
+  return I(`StoryPage${id}.jpg`);
 }
 const storyImg = Array.from({length:13},(_,i)=>IStory(i+1));
 /* ── финальная сцена ── */
 /* тут перебираем возможные имена файлов */
 const kat = loadOneOf(['katarina.png','Katarina.png','katarina.PNG','Katarina.PNG']);
-const hug = loadOneOf(['ket_miri.png','Ket_Miri.png','ket+miri.png','Ket+Miri.png','ket_miri.PNG','Ket+Miri.PNG']);
+const hug = loadOneOf(['ket+miri.png','ket_miri.png','Ket_Miri.png','Ket+Miri.png','ket_miri.PNG','Ket+Miri.PNG']);
 const endImg = [1,2,3].map(n=>I(`endpage00${n}.jpg`)); // endpage001..003
 
 /* ── music ── */
@@ -567,12 +561,10 @@ function onGameOver(){
 
 /* ── sfx ── */
 
-// hit (player) grunt + fallback mp3
-const sUghWAV = new Audio('ugh_female.wav'); sUghWAV.volume = .6;
+// hit (player) grunt
 const sUghMP3 = new Audio('ugh_female.mp3'); sUghMP3.volume = .6;
 function playUgh(){
-  try{ sUghWAV.cloneNode().play().catch(()=>{ sUghMP3.cloneNode().play().catch(()=>{}); }); }
-  catch(e){ try{ sUghMP3.cloneNode().play(); }catch(_e){} }
+  try{ sUghMP3.cloneNode().play().catch(()=>{}); }catch(_e){}
 }
 // game over sting
 const sGameOver = new Audio('game-over.wav'); sGameOver.volume = .8;
@@ -602,9 +594,9 @@ const playFireBurst   = ()=>{ try{ sFireBurst.cloneNode().play().catch(()=>{}); 
 
 
 function applySFXMaster(){
-  const base = [sUghWAV, sUghMP3, sGameOver, sShotB, sHitB, sBone, sIron, sDaggerDeath, sKnightDeath, sMageDeath, sFireBurst, sNecroHaha];
+  const base = [sUghMP3, sGameOver, sShotB, sHitB, sBone, sIron, sDaggerDeath, sKnightDeath, sMageDeath, sFireBurst, sNecroHaha];
   const baseVol = new Map([
-    [sUghWAV,0.6],[sUghMP3,0.6],[sGameOver,0.8],[sShotB,0.55],[sHitB,0.9],
+    [sUghMP3,0.6],[sGameOver,0.8],[sShotB,0.55],[sHitB,0.9],
     [sBone,0.5],[sIron,0.8],[sDaggerDeath,0.8],[sKnightDeath,0.8],[sMageDeath,0.8],[sFireBurst,0.8],[sNecroHaha,0.8]
   ]);
   base.forEach(a=>{ try{ a.volume = Math.max(0, Math.min(1, (baseVol.get(a)||a.volume) * sfxMaster)); }catch(_e){} });
@@ -1057,6 +1049,164 @@ function drawScrollingBG(img, offsetY){
   ctx.drawImage(img, 0, y,      canvas.width, h);
 }
 
+const BONE_SKULL_EYES = [
+  // 3 главных черепа на земле (чуть ярче и крупнее)
+  [201, 595, 218, 593, 0.2, 2.3, 1],
+  [213, 716, 231, 715, 2.1, 1.9, 1],
+  [477, 762, 495, 762, 4.0, 2.5, 1],
+  // Левая скальная стена
+  [ 61, 147,  73, 143, 0.7, 1.7, 0],
+  [115, 220, 132, 216, 2.8, 2.2, 0],
+  [ 30, 305,  45, 304, 4.9, 1.6, 0],
+  [ 61, 362,  78, 361, 1.4, 2.4, 0],
+  [ 83, 486, 101, 483, 3.6, 1.8, 0],
+  [ 96, 689, 108, 689, 5.5, 2.1, 0],
+  [ 73, 887,  90, 886, 2.3, 1.5, 0],
+  // Правая скальная стена
+  [625,  28, 640,  29, 1.1, 2.0, 0],
+  [673,  45, 694,  46, 3.3, 1.6, 0],
+  [634, 108, 647, 109, 5.2, 2.3, 0],
+  [618, 171, 636, 169, 0.5, 1.8, 0],
+  [681, 177, 696, 177, 2.6, 2.6, 0],
+  [603, 231, 617, 232, 4.4, 1.9, 0],
+  [585, 290, 602, 287, 1.8, 2.1, 0],
+  [609, 392, 625, 392, 3.9, 1.7, 0],
+  [656, 423, 670, 423, 5.8, 2.4, 0],
+  [613, 507, 629, 505, 0.9, 2.0, 0],
+  [670, 582, 688, 580, 3.0, 1.5, 0],
+  [591, 664, 606, 664, 4.7, 2.2, 0],
+  [658, 711, 676, 709, 1.6, 1.8, 0],
+  [621, 732, 643, 732, 3.7, 2.5, 0],
+  [605, 854, 620, 852, 5.1, 1.9, 0]
+];
+
+function drawBoneSkullEyes(offsetY){
+  const h = canvas.height;
+  const baseY = ((offsetY % h) + h) % h;
+  const t = performance.now() / 1000;
+  ctx.save();
+  for(let ti = 0; ti < 2; ti++){
+    const tileY = ti === 0 ? baseY - h : baseY;
+    for(let i = 0; i < BONE_SKULL_EYES.length; i++){
+      const [lx, ly, rx, ry, ph, spd, isGround] = BONE_SKULL_EYES[i];
+      const yL = tileY + ly, yR = tileY + ry;
+      if(yL < -16 && yR < -16) continue;
+      if(yL > h + 16 && yR > h + 16) continue;
+
+      // Плавное дыхание + лёгкий живой трепет огоньков
+      const breath = 0.5 + 0.5 * Math.sin(t * spd + ph);
+      const flicker = 0.84 + 0.16 * Math.sin(t * 11.3 + ph * 3.7);
+      const intensity = (isGround ? (0.28 + 0.72 * breath) : (0.08 + 0.92 * Math.pow(breath, 1.4))) * flicker;
+      if(intensity < 0.06) continue;
+
+      const glowR = isGround ? 9 : 7;
+      const core = isGround ? 3 : 2;
+      const eyes = [[lx, yL], [rx, yR]];
+
+      for(let e = 0; e < 2; e++){
+        const ex = eyes[e][0], ey = eyes[e][1];
+        // Тёплый жёлто-янтарный ореол
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 1;
+        const grd = ctx.createRadialGradient(ex, ey, 0.5, ex, ey, glowR);
+        grd.addColorStop(0.0, `rgba(255,230,85,${(0.75 * intensity).toFixed(3)})`);
+        grd.addColorStop(0.45, `rgba(255,175,20,${(0.32 * intensity).toFixed(3)})`);
+        grd.addColorStop(1.0, 'rgba(255,120,0,0)');
+        ctx.fillStyle = grd;
+        ctx.beginPath();
+        ctx.arc(ex, ey, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Пиксельное ядро огонька в глазнице
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = Math.min(1, intensity * 1.05);
+        ctx.fillStyle = intensity > 0.7 ? '#fff4a3' : '#ffd23f';
+        ctx.fillRect(Math.round(ex - core / 2), Math.round(ey - core / 2), core, core);
+      }
+    }
+  }
+  ctx.restore();
+}
+
+const CAMPFIRE_X = 160;
+const CAMPFIRE_BASE_Y = 280;
+const CAMPFIRE_SPARKS = [
+  { seed: 0.05, spd: 0.62, amp: 6, h: 36, dx: -5 },
+  { seed: 0.23, spd: 0.78, amp: 5, h: 42, dx:  3 },
+  { seed: 0.41, spd: 0.55, amp: 7, h: 32, dx: -2 },
+  { seed: 0.59, spd: 0.85, amp: 4, h: 44, dx:  6 },
+  { seed: 0.74, spd: 0.68, amp: 6, h: 38, dx: -4 },
+  { seed: 0.89, spd: 0.73, amp: 5, h: 34, dx:  1 }
+];
+
+function drawBanditCampfire(offsetY){
+  const h = canvas.height;
+  const baseY = ((offsetY % h) + h) % h;
+  const t = performance.now() / 1000;
+  ctx.save();
+  for(let ti = 0; ti < 2; ti++){
+    const tileY = ti === 0 ? baseY - h : baseY;
+    const cy = tileY + CAMPFIRE_BASE_Y;
+    if(cy < -70 || cy > h + 70) continue;
+
+    const flick1 = Math.sin(t * 11.5) * 0.5 + Math.sin(t * 17.3 + 1.1) * 0.5;
+    const flick2 = Math.sin(t * 9.2 + 2.4) * 0.5 + Math.sin(t * 14.8) * 0.5;
+    const glowPulse = 0.86 + 0.14 * flick1;
+
+    // 1. Тёплое пульсирующее освещение вокруг костра
+    ctx.globalCompositeOperation = 'lighter';
+    const glowR = 54 + 6 * flick1;
+    const grd = ctx.createRadialGradient(CAMPFIRE_X, cy - 12, 3, CAMPFIRE_X, cy - 12, glowR);
+    grd.addColorStop(0.0, `rgba(255,190,60,${(0.38 * glowPulse).toFixed(3)})`);
+    grd.addColorStop(0.45, `rgba(255,115,20,${(0.20 * glowPulse).toFixed(3)})`);
+    grd.addColorStop(1.0, 'rgba(255,80,0,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath();
+    ctx.arc(CAMPFIRE_X, cy - 12, glowR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 2. Пиксельные колышущиеся языки пламени поверх нарисованного костра
+    ctx.globalCompositeOperation = 'source-over';
+    const swayC = Math.round(flick1 * 2.5);
+    const swayL = Math.round(flick2 * 2.0);
+    const swayR = Math.round(-flick1 * 2.0);
+    const hC = Math.round(22 + flick1 * 5);
+    const hL = Math.round(14 + flick2 * 4);
+    const hR = Math.round(13 - flick1 * 4);
+
+    // Внешний красно-оранжевый слой
+    ctx.fillStyle = '#ff5a14';
+    ctx.fillRect(CAMPFIRE_X - 11 + swayL, Math.round(cy - hL), 8, hL - 2);
+    ctx.fillRect(CAMPFIRE_X + 3 + swayR,  Math.round(cy - hR), 8, hR - 2);
+    ctx.fillRect(CAMPFIRE_X - 7 + swayC,  Math.round(cy - hC), 14, hC - 3);
+    ctx.fillRect(CAMPFIRE_X - 3 + swayC * 1.4, Math.round(cy - hC - 5), 6, 6);
+
+    // Средний ярко-оранжевый/золотистый слой
+    ctx.fillStyle = '#ffae19';
+    ctx.fillRect(CAMPFIRE_X - 8 + swayL, Math.round(cy - Math.max(6, hL - 4)), 6, Math.max(4, hL - 6));
+    ctx.fillRect(CAMPFIRE_X + 2 + swayR, Math.round(cy - Math.max(6, hR - 4)), 6, Math.max(4, hR - 6));
+    ctx.fillRect(CAMPFIRE_X - 5 + swayC, Math.round(cy - Math.max(10, hC - 5)), 10, Math.max(6, hC - 7));
+
+    // Горячее жёлто-белое ядро
+    ctx.fillStyle = '#fff394';
+    const coreH = Math.round(9 + flick2 * 2.5);
+    ctx.fillRect(CAMPFIRE_X - 3 + Math.round(swayC * 0.5), Math.round(cy - coreH - 2), 6, coreH);
+
+    // 3. Летящие вверх искорки
+    for(let i = 0; i < CAMPFIRE_SPARKS.length; i++){
+      const sp = CAMPFIRE_SPARKS[i];
+      const p = (t * sp.spd + sp.seed) % 1;
+      const sx = Math.round(CAMPFIRE_X + sp.dx + Math.sin(p * Math.PI * 2.5 + sp.seed * 10) * sp.amp);
+      const sy = Math.round(cy - 12 - p * sp.h);
+      ctx.globalAlpha = Math.max(0, 1 - p * p);
+      ctx.fillStyle = p < 0.45 ? '#ffe875' : '#ff7b24';
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
 
 /* ── update ── */
 function update(){
@@ -1291,7 +1441,7 @@ let skelFrame=0; let _skelFrameId=setInterval(()=>skelFrame^=1,180);
 
 let bugFrame=0; let _bugFrameId=setInterval(()=>bugFrame^=1,220);
 function _skelSpawnFn(){
-  if(phase!=='game2' || gameOver || transitioning) return;
+  if(phase!=='game2' || gameOver || transitioning || isPaused) return;
 
   // limit totals so поле не захламляется
   const walkers = skels.filter(s=>s.kind==='walker').length;
@@ -1328,7 +1478,7 @@ let _skelSpawnId=setInterval(_skelSpawnFn, 2000);
 
 
 function _bugSpawnFn(){
-  if(phase!=='game'||gameOver||transitioning) return;
+  if(phase!=='game'||gameOver||transitioning||isPaused) return;
   bugCnt++; const speed=1.5+Math.random()*2.5;
 
   
@@ -1559,7 +1709,7 @@ function updateBandits(){
     if(hitAny) continue;
     for(let i=rogues.length-1;i>=0;i--){ const r=rogues[i]; if(r.dead) continue; if(hit(a,r)){ r.hp--; arrows.splice(ai,1); spawnSparks(r.x+r.w/2,r.y+r.h/2,7); hitAny=true; if(r.hp<=0){ if(!r.dead){ r.dead=true; r.deadUntil=now+1000; totalKills++; playDaggerDeath(); } } break; } }
     if(hitAny) continue;
-    for(let i=mages.length-1;i>=0;i--){ const m=mages[i]; if(hit(a,m)){ m.hp--; arrows.splice(ai,1); spawnSparks(m.x+m.w/2,m.y+m.h/2,7); hitAny=true; if(m.hp<=0){ if(!m.dead){ m.dead=true; m.deadUntil=now+1000; totalKills++; playMageDeath(); } } break; } }
+    for(let i=mages.length-1;i>=0;i--){ const m=mages[i]; if(m.dead) continue; if(hit(a,m)){ m.hp--; arrows.splice(ai,1); spawnSparks(m.x+m.w/2,m.y+m.h/2,7); hitAny=true; if(m.hp<=0){ if(!m.dead){ m.dead=true; m.deadUntil=now+1000; totalKills++; playMageDeath(); } } break; } }
   }
 
   // update sparks
@@ -1568,6 +1718,7 @@ function updateBandits(){
 
 function drawBandits(){
   drawScrollingBG(bgBandit, scrollBandY);
+  drawBanditCampfire(scrollBandY);
 
   // elf
   drawElfShadow();
@@ -1614,6 +1765,18 @@ function drawBandits(){
   for(let i=0;i<lives;i++) ctx.drawImage(heartImg,20+i*50,20,40,40);
   ctx.fillStyle='#fff'; ctx.font='24px monospace'; ctx.textAlign='right'; ctx.fillText(t('ui.total')+totalKills,canvas.width-20,46);
 
+  if(heartFx){
+    const now = performance.now();
+    if(now < heartFx.until){
+      ctx.save();
+      ctx.globalAlpha = 0.7 + 0.3*Math.sin(now*0.05);
+      if(heartBroken.ok && ready(heartBroken.img)){
+        ctx.drawImage(heartBroken.img, heartFx.x, heartFx.y, 40, 40);
+      }
+      ctx.restore();
+    } else { heartFx=null; }
+  }
+
   // sparks
   if(sparkImg && sparkImg.complete){
     ctx.save();
@@ -1633,7 +1796,7 @@ function drawBandits(){
 }
 
 function _banditSpawnFn(){
-  if(phase!=='bandits' || gameOver || transitioning || necro || banditSpawnsStopped) return;
+  if(phase!=='bandits' || gameOver || transitioning || isPaused || necro || banditSpawnsStopped) return;
   // Knight: keep at most 1
   if(knights.length<1){ const x = Math.floor(130 + Math.random()*(canvas.width-260-48)); knights.push({x, y:-s(70/1.4), w:s(110), h:s(110), hp:5, switched:false}); }
 
@@ -1746,6 +1909,7 @@ function startBanditPostBoss(){
 
 function drawBanditPostBoss(){
   drawScrollingBG(bgBandit, scrollBandY);
+  drawBanditCampfire(scrollBandY);
   // freeze the boss sprite on the ground
   if(necro){
     drawShadow(necro.x, necro.y, necro.w, necro.h, 0.90, 0.22, 10);
@@ -2089,7 +2253,6 @@ function drawStory(){
     // VN box
     drawVNBox(idx);
   }
-  if(!transitioning) drawContinueHint();
 
   if(fadeDir){
     // Fade overlay
@@ -2110,6 +2273,7 @@ function drawStory(){
 function drawGame2(){
   // background
   drawScrollingBG(bgBone, scrollBoneY);
+  drawBoneSkullEyes(scrollBoneY);
 
   // elf
     drawElfShadow(); drawElfGlow();
@@ -2229,10 +2393,12 @@ function drawGame(){
 
   // boss
   if(phase==='boss' && boss){
-    if(boss.hitFlash>0) boss.hitFlash--; // decay hit flash
     const img = bossCurrentSprite();
     drawShadow(boss.x, boss.y, boss.w, boss.h, 0.90, 0.22, 10);
+    ctx.save();
+    if(boss.hitFlash>0 && Math.floor(boss.hitFlash/3)%2===0){ ctx.filter='brightness(1.85)'; }
     drawGroundedBossSprite(img, boss.x, boss.y, boss.w, boss.h);
+    ctx.restore();
     // optional HP bar
     const barW=220, barH=10, p = Math.max(0, Math.min(1, bossHp/25));
     ctx.fillStyle='#333'; ctx.fillRect(boss.x, boss.y-16, barW, barH);
@@ -2246,6 +2412,27 @@ function drawGame(){
   for(let i=0;i<lives;i++) ctx.drawImage(heartImg,20+i*50,20,40,40);
   ctx.fillStyle='#fff'; ctx.font='24px monospace'; ctx.textAlign='right';
   ctx.fillText(t('ui.total')+totalKills,canvas.width-20,46);
+
+  if(heartFx){
+    const now = performance.now();
+    if(now < heartFx.until){
+      ctx.save();
+      ctx.globalAlpha = 0.7 + 0.3*Math.sin(now*0.05);
+      if(heartBroken.ok && ready(heartBroken.img)){
+        ctx.drawImage(heartBroken.img, heartFx.x, heartFx.y, 40, 40);
+      }
+      ctx.restore();
+    } else { heartFx=null; }
+  }
+
+  if(sparkImg && sparkImg.complete){
+    ctx.save();
+    for(const p of sparks){
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life/260));
+      ctx.drawImage(sparkImg, p.x, p.y, 16, 16);
+    }
+    ctx.restore();
+  }
 
   // Game over banner
   if(gameOver){
@@ -2412,23 +2599,34 @@ function drawEndSlides(){
 
 /* ── титры ── */
 function drawCredits(){
+  ctx.save();
   ctx.fillStyle='#000'; ctx.fillRect(0,0,canvas.width,canvas.height);
   const t=(performance.now()/1000)%2, pulse=0.85+0.15*Math.sin(t*Math.PI);
-  ctx.fillStyle='#fff'; ctx.textAlign='center';
+  ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
   ctx.font=`${Math.floor(42*pulse)}px monospace`; ctx.fillText('THE END', canvas.width/2, 150);
   ctx.font='24px monospace';
-  ctx.fillText('Idea & Inspiration: Katarina', canvas.width/2, 300);
-  ctx.fillText('Code & Art: ChatGPT (aka Miriel)', canvas.width/2, 340);
-  ctx.font='20px monospace'; ctx.fillText('© 2025', canvas.width/2, 400);
-  ctx.font='22px monospace'; ctx.fillText('Click to restart', canvas.width/2, 520);
+  ctx.fillText('Idea & Inspiration: Katarina', canvas.width/2, 290);
+  ctx.fillText('Code & Art: ChatGPT (aka Miriel)', canvas.width/2, 335);
+  ctx.font='22px monospace';
+  ctx.fillText('Special thanks: WERTIGU (elf animation)', canvas.width/2, 385);
+  ctx.fillText('© 2025', canvas.width/2, 435);
+  ctx.fillText('Click to restart', canvas.width/2, 525);
+  ctx.restore();
 }
 
 /* ── main loop ── */
-(function loop(){
+const TARGET_FRAME_MS = 1000 / 60;
+let lastFrameTime = 0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  if(!lastFrameTime){ lastFrameTime = ts; }
+  const dt = ts - lastFrameTime;
+  if(dt < TARGET_FRAME_MS - 0.5) return;
+  lastFrameTime = ts - Math.min(dt % TARGET_FRAME_MS, TARGET_FRAME_MS);
+
   ctx.clearRect(0,0,canvas.width,canvas.height);
   if(isPaused && isBattlePhase()){
     drawPauseOverlay();
-    requestAnimationFrame(loop);
     return;
   }
   if(phase==='menu') drawMenu();
@@ -2448,8 +2646,8 @@ function drawCredits(){
   updateTransition();
   drawTransitionOverlay();
   if(isBattlePhase() && !transitioning && !gameOver){ capturePauseFrame(); }
-  requestAnimationFrame(loop);
-})();
+}
+requestAnimationFrame(loop);
 
 /* ── reset ── */
 function resetGame(){
@@ -2477,8 +2675,8 @@ function resetGame(){
   prevStoryIdx = -1;
   resetTyping();
 
-  elf.x=Math.floor(canvas.width/2 - elf.w/2); elf.y=canvas.height - elf.h - 30; elf.img=elfR;
-  arrows.length=0; bugs.length=0; spits.length=0; sparks.length=0; heartFx=null; skels.length=0; archers.length=0; boneShots.length=0; skelKills=0; lvlFade=0; lvlFadeDir=0; knights.length=0; rogues.length=0; thrownDaggers.length=0; mages.length=0; fireballs.length=0; banditDist=0; scrollBandY=0; necro=null;
+  elf.x=Math.floor(canvas.width/2 - elf.w/2); elf.y=canvas.height - elf.h - 30; elf.img=elfR; elf.face='R'; elf.shootFX={active:false, t0:0, until:0};
+  arrows.length=0; bugs.length=0; spits.length=0; sparks.length=0; heartFx=null; skels.length=0; archers.length=0; boneShots.length=0; skelKills=0; lvlFade=0; lvlFadeDir=0; knights.length=0; rogues.length=0; thrownDaggers.length=0; mages.length=0; fireballs.length=0; banditDist=0; scrollBandY=0; necro=null; necroIntro=null; banditAfter=null;
   boss=null; bossHp=25; bossAppearing=true;
   bugDist=0; totalKills=0;
   banditSpawnsStopped=false; lastRogueSpawn=0;

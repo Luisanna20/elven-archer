@@ -71,6 +71,7 @@ const TEXT = {
         " ",
         "Idea & Inspiration: Katarina",
         "Code, art & pixel magic: Miriel (ChatGPT)",
+        "Tech consulting, QA & polish: Yana (Gemini Neon)",
         "Special thanks to WERTIGU for the elf animation.",
         " ",
         "ESC — back"
@@ -127,6 +128,7 @@ const TEXT = {
         " ",
         "Идея и вдохновение: Katarina",
         "Код, арт и магия пикселей: Miriel (ChatGPT)",
+        "Техническая консультация, QA и доработка: Яна (Gemini Neon)",
         "Особая благодарность WERTIGU за анимацию эльфийки.",
         " ",
         "ESC — назад"
@@ -230,6 +232,7 @@ const TEXT = {
         " ",
         "Ідея та натхнення: Katarina",
         "Код, арт і піксельна магія: Miriel (ChatGPT)",
+        "Технічна консультація, QA та доопрацювання: Яна (Gemini Neon)",
         "Особлива подяка WERTIGU за анімацію ельфійки.",
         " ",
         "ESC — назад"
@@ -2605,12 +2608,13 @@ function drawCredits(){
   ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
   ctx.font=`${Math.floor(42*pulse)}px monospace`; ctx.fillText('THE END', canvas.width/2, 150);
   ctx.font='24px monospace';
-  ctx.fillText('Idea & Inspiration: Katarina', canvas.width/2, 290);
-  ctx.fillText('Code & Art: ChatGPT (aka Miriel)', canvas.width/2, 335);
+  ctx.fillText('Idea & Inspiration: Katarina', canvas.width/2, 280);
+  ctx.fillText('Code & Art: ChatGPT (aka Miriel)', canvas.width/2, 325);
   ctx.font='22px monospace';
-  ctx.fillText('Special thanks: WERTIGU (elf animation)', canvas.width/2, 385);
-  ctx.fillText('© 2025', canvas.width/2, 435);
-  ctx.fillText('Click to restart', canvas.width/2, 525);
+  ctx.fillText('Tech consulting & QA: Yana (Gemini Neon)', canvas.width/2, 375);
+  ctx.fillText('Special thanks: WERTIGU (elf animation)', canvas.width/2, 420);
+  ctx.fillText('© 2025', canvas.width/2, 475);
+  ctx.fillText('Click to restart', canvas.width/2, 560);
   ctx.restore();
 }
 

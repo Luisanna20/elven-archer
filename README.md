@@ -4,7 +4,7 @@
 
 A 2D pixel-art fantasy scroll-shooter with visual novel cutscenes built in pure HTML5 Canvas and JavaScript. Follow elven archer Miriel on her quest to rescue Katarina from the Black Elitra cult.
 
-<img src="StartPage.jpg" alt="Bladesong: Miriel's Quest" width="360">
+<img src="assets/gallery/StartPage.jpg" alt="Bladesong: Miriel's Quest" width="360">
 
 ## Play / Играть
 

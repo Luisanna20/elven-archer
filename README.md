@@ -36,6 +36,7 @@ A 2D pixel-art fantasy scroll-shooter with visual novel cutscenes built in pure 
 ## Авторы / Credits
 
 - Идея и вдохновение / Idea & Inspiration: **Katarina**
-- Код и арт / Code & Art: **Miriel (ChatGPT)**
+- Код / Code: **Miriel (ChatGPT / GPT-5.1 Thinking)**
+- Арт / Art: **Miriel (ChatGPT / GPT-4o)**
 - Техническая консультация, QA и доработка / Tech consulting, QA & polish: **Yana (Gemini Neon)**
 - Особая благодарность / Special thanks: **WERTIGU** (анимация эльфийки / elf animation)

@@ -63,7 +63,11 @@ const TEXT = {
       gallery_hint: "←/→ browse • ESC — back",
       cont: "Click to continue",
       game_over: "GAME OVER",
-      restart_hint: "Click or press R to restart",
+      restart_hint: "R / Click — retry level • ESC — menu",
+      paused: "PAUSED",
+      pause_hint: "ESC — resume",
+      credits_restart: "Click to restart",
+      boss_shield: "SHIELDED",
       total: "Total: ",
       credits_title: "Credits",
       creators_lines: [
@@ -121,7 +125,11 @@ const TEXT = {
       gallery_hint: "←/→ листать • ESC — назад",
       cont: "Кликните, чтобы продолжить",
       game_over: "ИГРА ОКОНЧЕНА",
-      restart_hint: "Клик или R — перезапуск",
+      restart_hint: "R / Клик — повторить уровень • ESC — меню",
+      paused: "ПАУЗА",
+      pause_hint: "ESC — продолжить",
+      credits_restart: "Кликните для перезапуска",
+      boss_shield: "ЩИТ",
       total: "Всего: ",
       credits_title: "Создатели",
       creators_lines: [
@@ -226,7 +234,11 @@ const TEXT = {
       gallery_hint: "←/→ гортати • ESC — назад",
       cont: "Клацніть, щоб продовжити",
       game_over: "КІНЕЦЬ ГРИ",
-      restart_hint: "Клік або R — перезапуск",
+      restart_hint: "R / Клік — повторити рівень • ESC — меню",
+      paused: "ПАУЗА",
+      pause_hint: "ESC — продовжити",
+      credits_restart: "Клацніть для перезапуску",
+      boss_shield: "ЩИТ",
       total: "Всього: ",
       credits_title: "Творці",
       creators_lines: [
@@ -359,14 +371,17 @@ const heartBroken = loadOneOf(['assets/sprites/heart_broken.png']);
 
 /* ── images ── */
 
-// Level 2 (skeleton meadow) assets
+// Level 1 (skeleton gorge) assets — remastered 8-frame sheets
 const bgBone = I('assets/backgrounds/bg_bone_meadow.jpg');
-const skelWalk = [I('assets/sprites/skel_walk_0.png'), I('assets/sprites/skel_walk_1.png')];
-const skelShield = [I('assets/sprites/skel_shield_0.png'), I('assets/sprites/skel_shield_1.png')];
-const skelArcher = [I('assets/sprites/skel_archer_0.png'), I('assets/sprites/skel_archer_1.png')];
-const skelWalkDead   = I('assets/sprites/skel_walk_2.png');
-const skelShieldDead = I('assets/sprites/skel_shield_2.png');
-const skelArcherDead = I('assets/sprites/skel_archer_2.png');
+const skelWalk      = [0,1,2,3,4,5].map(n => I(`assets/sprites/skel_walk_${n}.png`));
+const skelWalkAtk   = [0,1].map(n => I(`assets/sprites/skel_walk_atk_${n}.png`));
+const skelShield    = [0,1,2,3,4,5].map(n => I(`assets/sprites/skel_shield_${n}.png`));
+const skelShieldBlk = [0,1].map(n => I(`assets/sprites/skel_shield_blk_${n}.png`));
+const skelArcher    = [0,1,2,3,4,5].map(n => I(`assets/sprites/skel_archer_${n}.png`));
+const skelArcherAtk = [0,1].map(n => I(`assets/sprites/skel_archer_atk_${n}.png`));
+const skelWalkDead   = I('assets/sprites/skel_walk_dead.png');
+const skelShieldDead = I('assets/sprites/skel_shield_dead.png');
+const skelArcherDead = I('assets/sprites/skel_archer_dead.png');
 
 
 // Necromancer boss sprites
@@ -376,18 +391,18 @@ const boneShardImg = I('assets/sprites/bone_shard.png');
 const sparkImg = I('assets/sprites/spark.png');
 const poisonImg = I('assets/sprites/poison.png');
 
-// === Bandit level sprites (from folder listing) ===
-// Heavy knight: 2-frame toggle
-const knightFr = [ I('assets/sprites/human_knight_00.png'), I('assets/sprites/human_knight_01.png') ];
-// Dagger rogue: idle/run + throw
-const rogueFr  = [ I('assets/sprites/human_dagger_00.png'), I('assets/sprites/human_dagger_01.png') ];
-// Human mage: idle + cast (try common names; if some files absent, ready() will just skip drawing)
+// === Bandit level sprites (remastered 8-frame sheets: 6 walk + 2 attack/cast) ===
+const knightWalk = [0,1,2,3,4,5].map(n => I(`assets/sprites/knight_walk_${n}.png`));
+const knightAtk  = [0,1].map(n => I(`assets/sprites/knight_atk_${n}.png`));
+const rogueWalk  = [0,1,2,3,4,5].map(n => I(`assets/sprites/rogue_walk_${n}.png`));
+const rogueAtk   = [0,1].map(n => I(`assets/sprites/rogue_atk_${n}.png`));
 // Projectiles
 const daggerImg   = I('assets/sprites/dagger.png');
 const necroMagic  = [ I('assets/sprites/mageboss_magic_01.png'), I('assets/sprites/mageboss_magic_02.png') ];
 
 // === Human mage (Stage 2 bandit mage) ===
-const mageFr = [ I('assets/sprites/human_mage_00.png'), I('assets/sprites/human_mage_01.png') ];
+const mageWalk   = [0,1,2,3,4,5].map(n => I(`assets/sprites/mage_walk_${n}.png`));
+const mageCast   = [0,1].map(n => I(`assets/sprites/mage_cast_${n}.png`));
 // Dead-frame sprites for bandits
 const rogueDead = I('assets/sprites/human_dagger_dead.png');
 const knightDead = I('assets/sprites/human_knight_dead.png');
@@ -396,7 +411,9 @@ const mageDead   = I('assets/sprites/human_mage_dead.png');
 const fireballTex = [ I('assets/sprites/fireball_01.png'), I('assets/sprites/fireball_02.png') ];
 
 // === Bug level (Stage 3) ===
-const bugFr = [ I('assets/sprites/bug.png'), I('assets/sprites/bug1.png') ];
+const bugFr = [0,1,2,3,4,5].map(n => I(`assets/sprites/bug_walk_${n}.png`));
+const bugSpitImg = I('assets/sprites/bug_spit.png');
+const bugDeadImg = I('assets/sprites/bug_dead.png');
 const bossStand = I('assets/sprites/001_Bag Boss_stand.png');
 const bossWalkLeft = I('assets/sprites/002_Bag Boss_left.png');
 const bossWalkRight = I('assets/sprites/003_Bag Boss_right.png');
@@ -621,10 +638,20 @@ let lastShot=0, shootCD=350, bugCnt=0;
 let menuItems = ['new','settings','gallery','creators'];
 let menuIdx = 0;
 
-/* settings state */
-let musicMaster = 0.80; // 0..1
-let sfxMaster   = 1.00; // 0..1
+/* settings state (persisted in localStorage) */
+function loadSavedVol(key, defVal){
+  try{
+    const raw = localStorage.getItem(key);
+    if(raw === null) return defVal;
+    const v = Number(raw);
+    return Number.isFinite(v) ? clamp01(v) : defVal;
+  }catch(_e){ return defVal; }
+}
+function saveVol(key, val){ try{ localStorage.setItem(key, String(+clamp01(val).toFixed(2))); }catch(_e){} }
+let musicMaster = loadSavedVol('musicMaster', 0.80); // 0..1
+let sfxMaster   = loadSavedVol('sfxMaster', 1.00);   // 0..1
 let settingsIdx = 0;    // 0: music, 1: sfx, 2: language
+applySFXMaster();
 
 /* gallery state */
 const galleryImgs = [1,2,3,4,5].map(n=>I(`assets/gallery/Image0${n}.jpg`));
@@ -847,8 +874,8 @@ function drawPauseOverlay(){
   ctx.save();
   ctx.fillStyle='rgba(0,0,0,0.48)'; ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.textAlign='center'; ctx.fillStyle='#fff';
-  ctx.font='52px monospace'; ctx.fillText('PAUSED', canvas.width/2, canvas.height/2 - 10);
-  ctx.font='22px monospace'; ctx.fillText('ESC - resume', canvas.width/2, canvas.height/2 + 34);
+  ctx.font='52px monospace'; ctx.fillText(t('ui.paused'), canvas.width/2, canvas.height/2 - 10);
+  ctx.font='22px monospace'; ctx.fillText(t('ui.pause_hint'), canvas.width/2, canvas.height/2 + 34);
   ctx.restore();
 }
 
@@ -863,10 +890,77 @@ function unlockAudio(e){
 addEventListener('click',unlockAudio,{once:true,capture:true});
 addEventListener('keydown',unlockAudio,{once:true});
 
-/* ── controls ── */
+/* ── controls & input helpers ── */
+const moveLeft  = () => !!(keys.ArrowLeft  || keys.KeyA || keys.a || keys.A || keys['ф'] || keys['Ф']);
+const moveRight = () => !!(keys.ArrowRight || keys.KeyD || keys.d || keys.D || keys['в'] || keys['В']);
+const fireHeld  = () => !!(keys[' '] || keys.Space);
+
+function canPlayerShoot(){
+  return !isPaused && !gameOver && !transitioning && (
+    (phase==='game2') ||
+    (phase==='bandits') ||
+    (phase==='game') ||
+    (phase==='boss' && !bossAppearing) ||
+    (phase==='necroBoss' && !(necroIntro && necroIntro.active))
+  );
+}
+
+function tryShoot(){
+  if(!canPlayerShoot()) return;
+  if(Date.now() - lastShot <= shootCD) return;
+  arrows.push({x:elf.x+elf.w/2 - s(8), y:elf.y, w:s(16), h:s(24), dy:-6});
+  const t0 = performance.now();
+  elf.shootFX.active = true;
+  elf.shootFX.t0 = t0;
+  elf.shootFX.until = t0 + 220;
+  playShot();
+  lastShot = Date.now();
+}
+
+function getCanvasPoint(ev){
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (ev.clientX - rect.left) * (canvas.width / Math.max(1, rect.width)),
+    y: (ev.clientY - rect.top) * (canvas.height / Math.max(1, rect.height))
+  };
+}
+
+function activateMenuSelection(i){
+  if(i===0){ phase='story'; hardStopAudio(musStory); fade(musMenu,0); fade(musStory,.6); }
+  else if(i===1){ phase='settings'; }
+  else if(i===2){ phase='gallery'; }
+  else if(i===3){ phase='creators'; }
+}
+
+function getMenuLayout(){
+  const W=canvas.width, H=canvas.height;
+  const boxW = Math.floor(W*0.62), lineH=42, pad=18;
+  const boxH = pad*2 + lineH*menuItems.length;
+  const boxX = Math.floor((W-boxW)/2);
+  const boxY = H - UI_BOTTOM_MARGIN - boxH;
+  return { boxX, boxY, boxW, boxH, lineH, pad };
+}
+
+function getSettingsLayout(){
+  const W=canvas.width, H=canvas.height;
+  const boxW = Math.floor(W*0.70), pad=18, lineH=46, rows=3;
+  const boxH = pad*2 + lineH*rows + 10;
+  const boxX = Math.floor((W-boxW)/2);
+  const boxY = H - UI_BOTTOM_MARGIN - boxH;
+  const barW = Math.floor(boxW*0.40);
+  const barX = boxX + boxW - barW - 24;
+  return { boxX, boxY, boxW, boxH, lineH, pad, rows, barX, barW };
+}
+
+addEventListener('blur', ()=>{ keys = {}; });
 
 document.addEventListener('keydown',e=>{
   keys[e.key]=true;
+  if(e.code) keys[e.code]=true;
+
+  if(e.key==='Escape' && gameOver && isBattlePhase()){
+    resetGame(); return;
+  }
 
   if(e.key==='Escape' && canPauseBattle()){
     setPaused(!isPaused);
@@ -874,41 +968,38 @@ document.addEventListener('keydown',e=>{
   }
   if(isPaused && isBattlePhase()) return;
 
-  // quick restart after GAME OVER
-  if(gameOver && ((phase==='game2')||(phase==='bandits')||(phase==='necroBoss')||(phase==='banditPostBoss')||(phase==='game')||(phase==='boss')) && (e.key==='r'||e.key==='R'||e.key==='Enter')){
-    resetGame(); return;
+  // quick retry current level after GAME OVER
+  if(gameOver && ((phase==='game2')||(phase==='bandits')||(phase==='necroBoss')||(phase==='banditPostBoss')||(phase==='game')||(phase==='boss')) && (e.key==='r'||e.key==='R'||e.code==='KeyR'||e.key==='Enter')){
+    retryCurrentLevel(); return;
   }
 
   // === MENU NAV ===
   if(phase==='menu'){
-    if(e.key==='ArrowUp'){ menuIdx = (menuIdx - 1 + menuItems.length) % menuItems.length; }
-    else if(e.key==='ArrowDown'){ menuIdx = (menuIdx + 1) % menuItems.length; }
-    else if(e.key==='Enter'){
-      const sel = menuItems[menuIdx];
-      if(menuIdx===0){ phase='story'; hardStopAudio(musStory); fade(musMenu,0); fade(musStory,.6); }
-      else if(menuIdx===1){ phase='settings'; }
-      else if(menuIdx===2){ phase='gallery'; }
-      else if(menuIdx===3){ phase='creators'; }
-    }
+    if(e.key==='ArrowUp' || e.code==='KeyW'){ menuIdx = (menuIdx - 1 + menuItems.length) % menuItems.length; }
+    else if(e.key==='ArrowDown' || e.code==='KeyS'){ menuIdx = (menuIdx + 1) % menuItems.length; }
+    else if(e.key==='Enter'){ activateMenuSelection(menuIdx); }
     return;
   }
 
   // === SETTINGS NAV ===
   if(phase==='settings'){
-    if(e.key==='ArrowUp'){ settingsIdx = (settingsIdx - 1 + 3) % 3; }
-    else if(e.key==='ArrowDown'){ settingsIdx = (settingsIdx + 1) % 3; }
-    else if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
-      const delta = (e.key==='ArrowRight') ? 0.05 : -0.05;
+    if(e.key==='ArrowUp' || e.code==='KeyW'){ settingsIdx = (settingsIdx - 1 + 3) % 3; }
+    else if(e.key==='ArrowDown' || e.code==='KeyS'){ settingsIdx = (settingsIdx + 1) % 3; }
+    else if(e.key==='ArrowLeft' || e.key==='ArrowRight' || e.code==='KeyA' || e.code==='KeyD'){
+      const isRight = (e.key==='ArrowRight' || e.code==='KeyD');
+      const delta = isRight ? 0.05 : -0.05;
       if(settingsIdx===0){
         musicMaster = Math.max(0, Math.min(1, musicMaster + delta));
+        saveVol('musicMaster', musicMaster);
         try{ applyMusicMaster(); }catch(_){}
       }else if(settingsIdx===1){
         sfxMaster = Math.max(0, Math.min(1, sfxMaster + delta));
+        saveVol('sfxMaster', sfxMaster);
         applySFXMaster();
       }else if(settingsIdx===2){
-        const dir = (e.key==='ArrowRight') ? 1 : -1;
-        const idx = (LANGS.indexOf(lang)+dir+LANGS.length)%LANGS.length;
-        setLang(LANGS[idx]);
+        const dir = isRight ? 1 : -1;
+        const idxL = (LANGS.indexOf(lang)+dir+LANGS.length)%LANGS.length;
+        setLang(LANGS[idxL]);
       }
     }else if(e.key==='Escape'){ phase='menu'; }
     return;
@@ -916,8 +1007,8 @@ document.addEventListener('keydown',e=>{
 
   // === GALLERY NAV ===
   if(phase==='gallery'){
-    if(e.key==='ArrowLeft'){ galleryIdx = (galleryIdx - 1 + galleryImgs.length) % galleryImgs.length; }
-    else if(e.key==='ArrowRight'){ galleryIdx = (galleryIdx + 1) % galleryImgs.length; }
+    if(e.key==='ArrowLeft' || e.code==='KeyA'){ galleryIdx = (galleryIdx - 1 + galleryImgs.length) % galleryImgs.length; }
+    else if(e.key==='ArrowRight' || e.code==='KeyD'){ galleryIdx = (galleryIdx + 1) % galleryImgs.length; }
     else if(e.key==='Escape'){ phase='menu'; }
     return;
   }
@@ -928,33 +1019,39 @@ document.addEventListener('keydown',e=>{
     return;
   }
 
-  if(phase==='menu' && e.key==='Enter'){
-    phase='story'; hardStopAudio(musStory); fade(musMenu,0); fade(musStory,.6);
-  }
-
-  // debug boss key removed for release
-
-  const canShoot = !isPaused && (
-    (phase==='game2') ||
-    (phase==='bandits') ||
-    (phase==='game') ||
-    (phase==='boss' && !bossAppearing) ||
-    (phase==='necroBoss' && !(necroIntro && necroIntro.active))
-  );
-  if(canShoot && e.key===' ' && Date.now()-lastShot>shootCD){
-    arrows.push({x:elf.x+elf.w/2 - s(8), y:elf.y, w:s(16), h:s(24), dy:-6});
-    const t0 = performance.now();
-elf.shootFX.active = true;
-elf.shootFX.t0 = t0;
-elf.shootFX.until = t0 + 220;
-    playShot(); lastShot=Date.now();
+  if(e.key===' ' || e.code==='Space'){
+    tryShoot();
   }
 });
-document.addEventListener('keyup',e=>keys[e.key]=false);
+document.addEventListener('keyup',e=>{ keys[e.key]=false; if(e.code) keys[e.code]=false; });
 
-canvas.addEventListener('click',()=>{
+canvas.addEventListener('mousemove', ev=>{
+  const pt = getCanvasPoint(ev);
+  if(phase==='menu'){
+    const L = getMenuLayout();
+    if(pt.x >= L.boxX && pt.x <= L.boxX + L.boxW && pt.y >= L.boxY + L.pad && pt.y <= L.boxY + L.boxH - L.pad){
+      const hitIdx = Math.floor((pt.y - (L.boxY + L.pad)) / L.lineH);
+      if(hitIdx >= 0 && hitIdx < menuItems.length){ menuIdx = hitIdx; canvas.style.cursor='pointer'; return; }
+    }
+    canvas.style.cursor='default';
+  }else if(phase==='settings'){
+    const L = getSettingsLayout();
+    if(pt.x >= L.boxX && pt.x <= L.boxX + L.boxW && pt.y >= L.boxY + L.pad && pt.y <= L.boxY + L.pad + L.lineH*L.rows){
+      const hitIdx = Math.floor((pt.y - (L.boxY + L.pad)) / L.lineH);
+      if(hitIdx >= 0 && hitIdx < L.rows){ settingsIdx = hitIdx; canvas.style.cursor='pointer'; return; }
+    }
+    canvas.style.cursor='default';
+  }else if(phase==='gallery' || phase==='creators' || phase==='story' || phase==='endSlides' || phase==='credits' || gameOver){
+    canvas.style.cursor='pointer';
+  }else{
+    canvas.style.cursor='default';
+  }
+});
+
+canvas.addEventListener('click', ev=>{
   if(ignoreNextClick){ignoreNextClick=false;return;}
   if(!audioUnlocked) return;
+  const pt = getCanvasPoint(ev);
 
   if(phase==='story'){
     if(!transitioning){
@@ -970,7 +1067,36 @@ canvas.addEventListener('click',()=>{
       }
     }
   }
-  else if(phase==='menu'){ /* click ignored in menu to keep NES keyboard flow */ }
+  else if(phase==='menu'){
+    const L = getMenuLayout();
+    if(pt.x >= L.boxX && pt.x <= L.boxX + L.boxW && pt.y >= L.boxY + L.pad && pt.y <= L.boxY + L.boxH - L.pad){
+      const hitIdx = Math.floor((pt.y - (L.boxY + L.pad)) / L.lineH);
+      if(hitIdx >= 0 && hitIdx < menuItems.length){ menuIdx = hitIdx; activateMenuSelection(menuIdx); }
+    }
+  }
+  else if(phase==='settings'){
+    const L = getSettingsLayout();
+    if(pt.x >= L.boxX && pt.x <= L.boxX + L.boxW && pt.y >= L.boxY && pt.y <= L.boxY + L.boxH){
+      const hitIdx = Math.floor((pt.y - (L.boxY + L.pad)) / L.lineH);
+      if(hitIdx === 0 || hitIdx === 1){
+        settingsIdx = hitIdx;
+        let v = (pt.x >= L.barX - 10) ? clamp01((pt.x - L.barX) / L.barW) : (((hitIdx===0?musicMaster:sfxMaster) + 0.1) % 1.05);
+        v = Math.round(clamp01(v) * 20) / 20;
+        if(hitIdx === 0){ musicMaster = v; saveVol('musicMaster', musicMaster); try{ applyMusicMaster(); }catch(_){} }
+        else { sfxMaster = v; saveVol('sfxMaster', sfxMaster); applySFXMaster(); }
+      }else if(hitIdx === 2){
+        settingsIdx = 2;
+        setLang(LANGS[(LANGS.indexOf(lang)+1)%LANGS.length]);
+      }
+    }else{
+      phase='menu';
+    }
+  }
+  else if(phase==='gallery'){
+    if(pt.x < canvas.width * 0.5) galleryIdx = (galleryIdx - 1 + galleryImgs.length) % galleryImgs.length;
+    else galleryIdx = (galleryIdx + 1) % galleryImgs.length;
+  }
+  else if(phase==='creators'){ phase='menu'; }
   else if(phase==='endSlides'){
   // если текст не допечатан — сначала докручиваем до конца,
   // иначе — запускаем переход к следующему слайду
@@ -983,7 +1109,7 @@ canvas.addEventListener('click',()=>{
   }
 }
   else if(phase==='credits'){ resetGame(); }
-  else if(((phase==='game2')||(phase==='bandits')||(phase==='necroBoss')||(phase==='banditPostBoss')||(phase==='game')||(phase==='boss')) && gameOver){ resetGame(); } // ✅ restart on click after GAME OVER (all gameplay phases)
+  else if(((phase==='game2')||(phase==='bandits')||(phase==='necroBoss')||(phase==='banditPostBoss')||(phase==='game')||(phase==='boss')) && gameOver){ retryCurrentLevel(); }
 });
 
 /* ── helpers ── */
@@ -1001,6 +1127,88 @@ const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 let invincibleUntil = 0; // timestamp: elf is invulnerable until this moment
 const INVINCIBLE_MS = 800; // 0.8 seconds of invincibility after hit
 
+let shakeUntil = 0, shakeMag = 0, hitVignetteUntil = 0;
+function triggerShake(mag=6, ms=220){
+  const now = performance.now();
+  shakeMag = Math.max(shakeMag, mag);
+  shakeUntil = Math.max(shakeUntil, now + ms);
+}
+function triggerHitVignette(ms=280){
+  hitVignetteUntil = Math.max(hitVignetteUntil, performance.now() + ms);
+}
+function drawHitVignette(){
+  const now = performance.now();
+  if(now >= hitVignetteUntil) return;
+  const k = Math.max(0, Math.min(1, (hitVignetteUntil - now) / 280));
+  ctx.save();
+  const grd = ctx.createRadialGradient(canvas.width/2, canvas.height/2, canvas.width*0.25, canvas.width/2, canvas.height/2, canvas.height*0.62);
+  grd.addColorStop(0, 'rgba(255,0,0,0)');
+  grd.addColorStop(1, `rgba(220,20,20,${(0.45 * k).toFixed(3)})`);
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.restore();
+}
+function drawMiniHp(x, y, w, hp, maxHp){
+  if(hp <= 0 || hp >= maxHp) return;
+  const bw = Math.max(30, Math.min(54, Math.floor(w * 0.65)));
+  const bx = Math.round(x + (w - bw)/2);
+  const by = Math.round(y - 8);
+  const ratio = Math.max(0, Math.min(1, hp / maxHp));
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.68)';
+  ctx.fillRect(bx - 1, by - 1, bw + 2, 6);
+  ctx.fillStyle = ratio > 0.5 ? '#7de05a' : (ratio > 0.25 ? '#f5c242' : '#f05252');
+  ctx.fillRect(bx, by, Math.ceil(bw * ratio), 4);
+  ctx.restore();
+}
+function drawLevelProgress(ratio, fillColor){
+  const p = Math.max(0, Math.min(1, ratio));
+  const bw = 180, bh = 7;
+  const bx = Math.floor((canvas.width - bw) / 2), by = 22;
+  ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,0.52)';
+  ctx.fillRect(bx - 2, by - 2, bw + 4, bh + 4);
+  ctx.fillStyle = fillColor || '#ffd966';
+  ctx.fillRect(bx, by, Math.floor(bw * p), bh);
+  ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+  ctx.strokeRect(bx - 1.5, by - 1.5, bw + 3, bh + 3);
+  ctx.restore();
+}
+
+const BUG_HIVE_SPORES = Array.from({length:18}, (_, i)=>({
+  x: 110 + ((i * 79) % 500),
+  y: (i * 113) % 920,
+  spdY: 10 + (i % 5) * 4,
+  amp: 10 + (i % 4) * 5,
+  freq: 0.7 + (i % 3) * 0.35,
+  ph: i * 1.37,
+  r: (i % 3 === 0) ? 2.5 : 1.8,
+  gold: (i % 4 === 0)
+}));
+function drawBugHiveSpores(offsetY){
+  const h = canvas.height;
+  const t = performance.now() / 1000;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for(let i = 0; i < BUG_HIVE_SPORES.length; i++){
+    const sp = BUG_HIVE_SPORES[i];
+    const sy = ((sp.y + offsetY * 0.65 - t * sp.spdY) % h + h) % h;
+    const sx = sp.x + Math.sin(t * sp.freq + sp.ph) * sp.amp;
+    const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.4 + sp.ph * 2));
+    const grd = ctx.createRadialGradient(sx, sy, 0.5, sx, sy, sp.r * 4.5);
+    if(sp.gold){
+      grd.addColorStop(0, `rgba(255,245,140,${alpha.toFixed(3)})`);
+      grd.addColorStop(1, 'rgba(255,200,40,0)');
+    }else{
+      grd.addColorStop(0, `rgba(170,255,110,${alpha.toFixed(3)})`);
+      grd.addColorStop(1, 'rgba(80,220,40,0)');
+    }
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(sx, sy, sp.r * 4.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
 const lose=()=>{
   const now = performance.now();
   if(now < invincibleUntil) return; // still invincible
@@ -1008,6 +1216,8 @@ const lose=()=>{
   invincibleUntil = now + INVINCIBLE_MS;
   const lostIndex = lives; // zero-based
   heartFx = { x:20+lostIndex*50, y:20, until: now+240 };
+  triggerShake(7, 240);
+  triggerHitVignette(300);
   if(lives<=0){ gameOver=true; onGameOver(); playGameOver(); }
   else { playUgh(); }
 };
@@ -1236,9 +1446,9 @@ if(phase==='game2' && !transitioning){
     }
 
     const controls=true;
-    // player movement (same as game)
-    if(keys.ArrowLeft  && elf.x>130){ elf.x -= 5; elf.img=elfL; elf.face='L'; }
-    if(keys.ArrowRight && elf.x+elf.w<canvas.width-130){ elf.x += 5; elf.img=elfR; elf.face='R'; }
+    // player movement (Arrows or A/D)
+    if(moveLeft()  && elf.x>130){ elf.x -= 5; elf.img=elfL; elf.face='L'; }
+    if(moveRight() && elf.x+elf.w<canvas.width-130){ elf.x += 5; elf.img=elfR; elf.face='R'; }
 
     // arrows
     arrows.forEach((a,i)=>{ a.y+=a.dy; if(a.y<-30) arrows.splice(i,1); });
@@ -1250,6 +1460,7 @@ if(phase==='game2' && !transitioning){
 
       s.y += s.dy;
       s.x += Math.sin(now*0.003 + s.seed)*0.4;
+      s.animPhase = ((s.animPhase||0) + 0.13) % 6;
 
       if(s.x<130)s.x=130; if(s.x+s.w>canvas.width-130)s.x=canvas.width-130-s.w; // shield toggle
       if(s.kind==='shield'){
@@ -1271,6 +1482,7 @@ if(phase==='game2' && !transitioning){
       if(a.dead){ if(now >= (a.deadUntil||0)){ archers.splice(i,1); } continue; }
 
       a.x += a.vx; a.y += a.vy;
+      a.animPhase = ((a.animPhase||0) + 0.11) % 6;
       if(a.x<a.minX){a.x=a.minX; a.vx=Math.abs(a.vx);}
       if(a.x>a.maxX){a.x=a.maxX; a.vx=-Math.abs(a.vx);}
       if(a.y<a.minY){a.y=a.minY; a.vy=Math.abs(a.vy);}
@@ -1281,7 +1493,7 @@ if(phase==='game2' && !transitioning){
 // shoot toward elf
       if(now - a.lastShot > a.shootCD){
         a.lastShot = now; a.shootCD = 2200 + Math.random()*1200;
-        a.shotFlash = 220;
+        a.shotFlash = 360;
         // vector to elf center
         const ex = elf.x+elf.w/2, ey = elf.y+elf.h/2;
         let dx = ex - (a.x + a.w/2), dy = ey - (a.y + a.h/2);
@@ -1354,14 +1566,27 @@ if(phase==='game'){
 
   const controls=(phase==='game')||(phase==='boss');
   if(controls){
-    if(keys.ArrowLeft && elf.x>130){ elf.x-=5; elf.img=elfL; elf.face='L'; }
-    if(keys.ArrowRight&& elf.x+elf.w<canvas.width-130){ elf.x+=5; elf.img=elfR; elf.face='R'; }
+    if(moveLeft() && elf.x>130){ elf.x-=5; elf.img=elfL; elf.face='L'; }
+    if(moveRight() && elf.x+elf.w<canvas.width-130){ elf.x+=5; elf.img=elfR; elf.face='R'; }
   }
 
   for(let i=arrows.length-1;i>=0;i--){arrows[i].y+=arrows[i].dy;if(arrows[i].y<-30)arrows.splice(i,1);}
 
   for(let i=bugs.length-1;i>=0;i--){
-    const b=bugs[i]; b.y+=b.dy;
+    const b=bugs[i];
+    if(b.dead){
+      b.y += SCROLL_BUG;
+      if(now >= (b.deadUntil||0) || b.y > canvas.height){ bugs.splice(i,1); }
+      continue;
+    }
+    b.y += b.dy;
+    b.animPhase = ((b.animPhase||0) + 0.08 + b.dy * 0.045) % bugFr.length;
+    if(b.spitFlash > 0) b.spitFlash -= 16;
+    if(b.willSpit && b.y >= (b.spitY||50)){
+      b.willSpit = false;
+      b.spitFlash = 380;
+      spits.push({x:Math.floor(b.x+b.w/2 - s(12)), y:b.y+b.h*0.82, w:s(24), h:s(24), dy:b.dy+2});
+    }
     if(b.y>canvas.height){bugs.splice(i,1);continue;}
     if(hit(b,elf)&&controls && now>bossGraceUntil){bugs.splice(i,1);lose();}
   }
@@ -1381,9 +1606,10 @@ if(phase==='game'){
   // arrows vs bugs
   for(let ai=arrows.length-1;ai>=0;ai--){
     for(let bi=bugs.length-1;bi>=0;bi--){
-      if(hit(arrows[ai],bugs[bi])){
-        playHit(); spawnSparks(bugs[bi].x+bugs[bi].w/2,bugs[bi].y+bugs[bi].h/2,7);
-        arrows.splice(ai,1); bugs.splice(bi,1); score++; totalKills++;
+      const b=bugs[bi]; if(b.dead) continue;
+      if(hit(arrows[ai],b)){
+        playHit(); spawnSparks(b.x+b.w/2,b.y+b.h/2,7);
+        arrows.splice(ai,1); b.dead=true; b.deadUntil=now+750; score++; totalKills++;
         bossProg = Math.min(BOSS_MAX, bossProg + BOSS_KILL_BONUS);
         if(phase==='game' && bossProg>=BOSS_MAX) startBoss();
         break;
@@ -1442,10 +1668,6 @@ if(phase==='game'){
 
 
 /* ── spawn skeletons (game2) ── */
-let skelFrame=0; let _skelFrameId=setInterval(()=>skelFrame^=1,180);
-
-
-let bugFrame=0; let _bugFrameId=setInterval(()=>bugFrame^=1,220);
 function _skelSpawnFn(){
   if(phase!=='game2' || gameOver || transitioning || isPaused) return;
 
@@ -1457,11 +1679,12 @@ function _skelSpawnFn(){
   // spawn walkers / shields with small randomness
   if(walkers+shields < 5){
     const kind = Math.random()<0.6 ? 'walker' : 'shield';
-    const x = Math.floor(130 + Math.random()*(canvas.width-260 - s(48)));
+    const sz = kind==='walker' ? s(76) : s(64);
+    const x = Math.floor(130 + Math.random()*(canvas.width-260 - sz));
     const dy = kind==='walker' ? (1.20+Math.random()*0.50) : (1.00+Math.random()*0.40);
     skels.push({
-      kind, x, y:-64, w:s(64), h:s(64), dy, hp:(kind==='shield'?3:2),
-      anim:0, seed: Math.random()*Math.PI*2,
+      kind, x, y:-sz, w:sz, h:sz, dy, hp:(kind==='shield'?3:2),
+      anim:0, animPhase:Math.random()*6, seed: Math.random()*Math.PI*2,
       shieldUp:false, shieldT:0
     });
   }
@@ -1469,14 +1692,14 @@ function _skelSpawnFn(){
   // spawn archers up to 2
   if(archCnt < 1){
     // only spawn if fewer than 2 total archers exist
-    const ax = Math.floor(130 + Math.random()*(canvas.width-260 - s(48)));
+    const ax = Math.floor(130 + Math.random()*(canvas.width-260 - s(64)));
     const ay = Math.floor(40 + Math.random()*100);
     archers.push({
       x:ax, y:ay, w:s(64), h:s(64), hp:2,
       vx: (Math.random()<0.5?1:-1)*0.35, vy: (Math.random()<0.5?1:-1)*0.25,
-      minX:130, maxX:canvas.width - 130 - s(48), minY:20, maxY:200,
+      minX:130, maxX:canvas.width - 130 - s(64), minY:20, maxY:200,
       lastShot:0, shootCD: 2200 + Math.random()*1200,
-      frame:0, shotFlash:0
+      frame:0, animPhase:Math.random()*6, shotFlash:0
     });
   }
 }
@@ -1492,11 +1715,15 @@ function _bugSpawnFn(){
   bossProg = Math.min(BOSS_MAX, bossProg + BOSS_SEC_RATE);
   /* loop-gate: disabled */ if(false && bossProg>=BOSS_MAX){ startBoss(); }
 const LANE_LEFT=130, LANE_RIGHT=canvas.width-130;
-  const BW=s(45), BH=s(45);
-  const b={x:Math.floor(LANE_LEFT+Math.random()*(LANE_RIGHT-LANE_LEFT-BW)),
-           y:0,w:BW,h:BH,dy:speed};
+  const BW=s(54), BH=s(54);
+  const willSpit = (bugCnt%7===0);
+  const b={
+    x:Math.floor(LANE_LEFT+Math.random()*(LANE_RIGHT-LANE_LEFT-BW)),
+    y:-Math.floor(BH*0.3), w:BW, h:BH, dy:speed,
+    animPhase:Math.random()*6, willSpit, spitY:45+Math.random()*75, spitFlash:0,
+    dead:false, deadUntil:0
+  };
   bugs.push(b);
-  if(bugCnt%7===0) spits.push({x:Math.floor(b.x+b.w/2 - s(12)), y:b.y+b.h, w:s(24), h:s(24), dy:speed+2});
 }
 let _bugSpawnId=setInterval(_bugSpawnFn,1000);
 
@@ -1576,6 +1803,7 @@ function startBoss(){
   if(phase==='boss') return;           // идемпотентность
   bossGraceUntil = performance.now()+800; // ~0.8s safety window
   phase='boss'; fade(musGame,0); fade(musBoss,.65);
+  triggerShake(8, 360);
   boss={x:canvas.width/2 - s(180)/2, y:-s(180), w:s(180), h:s(180), hitFlash:0, name:'Elitra', dir:'left', nextBigCastAt:0, bigCast:{active:false,wavesDone:0,nextWaveAt:0,endAt:0}};
   bossHp=25; bossAppearing=true;
 }
@@ -1583,6 +1811,7 @@ function startBoss(){
 /* ── финал: от смерти босса к кат-сцене ── */
 function startFinalSequence(){
   phase='postBoss'; fade(musBoss,0); fade(musVictory,.75);
+  triggerShake(11, 460);
   end={mode:'blink', t:performance.now(), blinkEvery:150, blinks:0, maxBlinks:6, bossAlpha:1, bossFadeMs:1000};
 }
 
@@ -1620,8 +1849,8 @@ function updateBandits(){
 
   // player movement
   const controlsLocked = (phase==='necroBoss' && necroIntro && necroIntro.active);
-  if(!controlsLocked && keys.ArrowLeft  && elf.x>130){ elf.x -= 5; elf.img=elfL; elf.face='L'; }
-  if(!controlsLocked && keys.ArrowRight && elf.x+elf.w<canvas.width-130){ elf.x += 5; elf.img=elfR; elf.face='R'; }
+  if(!controlsLocked && moveLeft()  && elf.x>130){ elf.x -= 5; elf.img=elfL; elf.face='L'; }
+  if(!controlsLocked && moveRight() && elf.x+elf.w<canvas.width-130){ elf.x += 5; elf.img=elfR; elf.face='R'; }
 
   // arrows travel
   for(let i=arrows.length-1;i>=0;i--){
@@ -1637,6 +1866,7 @@ function updateBandits(){
     const HOMING=0.6, FORWARD=0.25;  // tweak here
     k.x += dirX * HOMING;
     k.y += step + FORWARD;   // мировой дрейф + собственный шаг вперёд
+    k.animPhase = ((k.animPhase||0) + 0.11) % knightWalk.length;
     if(!k.switched && k.y > canvas.height*0.40){ k.switched = true; }
     if(k.y>canvas.height){ knights.splice(i,1); continue; }
     if(hit(k,elf)){ lives=0; gameOver=true; onGameOver(); playGameOver(); }
@@ -1647,10 +1877,11 @@ function updateBandits(){
     const r = rogues[i];
     if(r.dead){ if(now >= (r.deadUntil||0)){ rogues.splice(i,1); } continue; }
     r.y += step + r.dy;
+    r.animPhase = ((r.animPhase||0) + 0.16) % rogueWalk.length;
     if(!r.started && r.y > canvas.height*0.25){ r.started=true; r.lastThrow=now; }
     if(r.started && now - r.lastThrow > r.throwCD){
       r.lastThrow = now;
-      r.castFlash = 180; // show throw frame briefly
+      r.castFlash = 340; // 2-frame throw: wind-up -> release
       const spd = 3.2, d = Math.SQRT1_2;
       thrownDaggers.push({x:r.x+r.w/2 - s(8), y:r.y+r.h/2 - s(8), w:s(16), h:s(16), dx: spd*d, dy: spd*d});
       thrownDaggers.push({x:r.x+r.w/2 - s(8), y:r.y+r.h/2 - s(8), w:s(16), h:s(16), dx:-spd*d, dy: spd*d});
@@ -1672,8 +1903,10 @@ function updateBandits(){
   for(let i=mages.length-1;i>=0;i--){ const m=mages[i];
     if(m.dead){ if(now >= (m.deadUntil||0)){ mages.splice(i,1); } continue; }
     m.x += m.vx; m.y += step + m.vy;
+    m.animPhase = ((m.animPhase||0) + 0.11) % mageWalk.length;
     if(m.x<m.minX){m.x=m.minX; m.vx=Math.abs(m.vx);} if(m.x>m.maxX){m.x=m.maxX; m.vx=-Math.abs(m.vx);}
     if(m.y<m.minY){m.y=m.minY; m.vy=Math.abs(m.vy);} if(m.y>m.maxY){m.y=m.maxY; m.vy=-Math.abs(m.vy);}
+    if(m.castFlash>0) m.castFlash-=16;
 
     if(now - m.lastShot > m.shootCD){
       m.lastShot=now; m.shootCD = 1600 + Math.random()*900;
@@ -1682,7 +1915,7 @@ function updateBandits(){
       const len=Math.max(1, Math.hypot(dx,dy)); const spd=3.4; dx=dx/len*spd; dy=dy/len*spd;
       const texIndex = MAGE_CAST_PATTERN[mageCastPtr++ % MAGE_CAST_PATTERN.length];
       fireballs.push({x:m.x+m.w/2-10,y:m.y+m.h/2-10,w:s(20),h:s(20),dx,dy,tex:texIndex, ang:0, spin:(Math.random()<0.5?-1:1)*0.22});
-      m.castFlash=140; playFireBurst();
+      m.castFlash=380; playFireBurst();
     }
 
     if(hit(m,elf)){ m.hp=0; lose(); }
@@ -1741,16 +1974,24 @@ function drawBandits(){
 
   // knights
   knights.forEach(k=>{ if(k.dead){ if(ready(knightDead)) ctx.drawImage(knightDead, k.x, k.y, k.w, k.h); return; }
-    drawShadow(k.x, k.y, k.w, k.h, 0.95, 0.22, 9);
-    const fr = k.switched ? knightFr[1] : knightFr[0];
+    drawShadow(k.x, k.y, k.w, k.h, 0.56, 0.16, Math.round(k.h*0.11));
+    let fr;
+    if(k.y + k.h > elf.y - 35) fr = knightAtk[1];
+    else if(k.y + k.h > elf.y - 95) fr = knightAtk[0];
+    else fr = knightWalk[Math.floor(k.animPhase||0) % knightWalk.length];
     if(ready(fr)) ctx.drawImage(fr, k.x, k.y, k.w, k.h);
+    drawMiniHp(k.x, k.y + 8, k.w, k.hp, 5);
   });
 
   // rogues
   rogues.forEach(r=>{ if(r.dead){ if(ready(rogueDead)) ctx.drawImage(rogueDead, r.x, r.y, r.w, r.h); return; }
-    drawShadow(r.x, r.y, r.w, r.h, 0.95, 0.22, 4);
-    const fr = (r.castFlash>0) ? rogueFr[1] : rogueFr[0];
+    drawShadow(r.x, r.y, r.w, r.h, 0.58, 0.18, Math.round(r.h*0.07));
+    let fr;
+    if(r.castFlash > 180) fr = rogueAtk[0];
+    else if(r.castFlash > 0) fr = rogueAtk[1];
+    else fr = rogueWalk[Math.floor(r.animPhase||0) % rogueWalk.length];
     if(ready(fr)) ctx.drawImage(fr, r.x, r.y, r.w, r.h);
+    drawMiniHp(r.x, r.y, r.w, r.hp, 2);
   });
 
   // thrown daggers
@@ -1758,10 +1999,13 @@ function drawBandits(){
 
   // mages
   mages.forEach(m=>{ if(m.dead){ if(ready(mageDead)) ctx.drawImage(mageDead, m.x, m.y, m.w, m.h); return; }
-    drawShadow(m.x, m.y, m.w, m.h, 1.20, 0.22, 4);
-    const fr = (m.castFlash>0) ? mageFr[1] : mageFr[0];
+    drawShadow(m.x, m.y, m.w, m.h, 0.62, 0.16, Math.round(m.h*0.06));
+    let fr;
+    if(m.castFlash > 200) fr = mageCast[0];
+    else if(m.castFlash > 0) fr = mageCast[1];
+    else fr = mageWalk[Math.floor(m.animPhase||0) % mageWalk.length];
     if(ready(fr)) ctx.drawImage(fr, m.x, m.y, m.w, m.h);
-    if(m.castFlash>0) m.castFlash-=16;
+    drawMiniHp(m.x, m.y, m.w, m.hp, 2);
   });
 
   // fireballs
@@ -1769,6 +2013,7 @@ function drawBandits(){
 
   // HUD
   for(let i=0;i<lives;i++) ctx.drawImage(heartImg,20+i*50,20,40,40);
+  if(phase==='bandits' && !necro) drawLevelProgress(banditDist / (canvas.height * 3), '#ffad42');
   ctx.fillStyle='#fff'; ctx.font='24px monospace'; ctx.textAlign='right'; ctx.fillText(t('ui.total')+totalKills,canvas.width-20,46);
 
   if(heartFx){
@@ -1804,7 +2049,7 @@ function drawBandits(){
 function _banditSpawnFn(){
   if(phase!=='bandits' || gameOver || transitioning || isPaused || necro || banditSpawnsStopped) return;
   // Knight: keep at most 1
-  if(knights.length<1){ const x = Math.floor(130 + Math.random()*(canvas.width-260-48)); knights.push({x, y:-s(70/1.4), w:s(110), h:s(110), hp:5, switched:false}); }
+  if(knights.length<1){ const x = Math.floor(130 + Math.random()*(canvas.width-260-48)); knights.push({x, y:-s(70/1.4), w:s(110), h:s(110), hp:5, switched:false, animPhase:0}); }
 
   // Rogues: use tuning constants + cooldown
   const now = performance.now();
@@ -1812,16 +2057,16 @@ function _banditSpawnFn(){
     lastRogueSpawn = now;
     const batch = ROGUE_SPAWN_BATCH[Math.floor(Math.random()*ROGUE_SPAWN_BATCH.length)];
     for(let i=0;i<batch;i++){
-      const x = Math.floor(130 + Math.random()*(canvas.width-260-40));
-      rogues.push({x, y:-s(60/1.4), w:s(60), h:s(60), dy:(1.2+Math.random()*0.4)*0.35, hp:2, started:false, lastThrow:0, throwCD: 1500+Math.random()*900, castFlash:0});
+      const x = Math.floor(130 + Math.random()*(canvas.width-260-s(68)));
+      rogues.push({x, y:-s(60/1.4), w:s(68), h:s(68), dy:(1.2+Math.random()*0.4)*0.35, hp:2, started:false, lastThrow:0, throwCD: 1500+Math.random()*900, castFlash:0, animPhase:Math.random()*6});
     }
   }
 
   // Mage: ensure 1
   if(mages.length<1){
-    const ax = Math.floor(130 + Math.random()*(canvas.width-260 - s(48)));
+    const ax = Math.floor(130 + Math.random()*(canvas.width-260 - s(60)));
     const ay = Math.floor(40 + Math.random()*100);
-    mages.push({ x:ax, y:ay, w:s(48), h:s(64), hp:2, vx:(Math.random()<0.5?1:-1)*0.35, vy:(Math.random()<0.5?1:-1)*0.25, minX:130, maxX:canvas.width - 130 - s(48), minY:20, maxY:200, lastShot:0, shootCD: 1500 + Math.random()*1200, castFlash:0 });
+    mages.push({ x:ax, y:ay, w:s(60), h:s(72), hp:2, vx:(Math.random()<0.5?1:-1)*0.35, vy:(Math.random()<0.5?1:-1)*0.25, minX:130, maxX:canvas.width - 130 - s(60), minY:20, maxY:200, lastShot:0, shootCD: 1500 + Math.random()*1200, castFlash:0, animPhase:Math.random()*6 });
   }
 }
 let _banditSpawnId=setInterval(_banditSpawnFn, 1400);
@@ -1879,22 +2124,42 @@ function drawNecro(){
       necro.castFlash=120;
     }
   }
-  drawShadow(necro.x, necro.y, necro.w, necro.h, 0.90, 0.22, 10);
+  drawShadow(necro.x, necro.y, necro.w, necro.h, 0.72, 0.18, 10);
   const idle = necroIdle[necro.frame%necroIdle.length];
   const img = (necro.castFlash>0) ? necroCast : idle;
-  if(ready(img)) ctx.drawImage(img, necro.x, necro.y, necro.w, necro.h);
+  const hoverY = necroAppearing ? 0 : Math.sin(performance.now() / 240) * 3;
+  // Dark-violet aura burst while casting
+  if(necro.castFlash > 0){
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const cx = necro.x + necro.w/2, cy = necro.y + necro.h*0.36 + hoverY;
+    const grd = ctx.createRadialGradient(cx, cy, 8, cx, cy, necro.w*0.58);
+    grd.addColorStop(0, 'rgba(180,100,255,0.45)');
+    grd.addColorStop(1, 'rgba(120,40,220,0)');
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(cx, cy, necro.w*0.58, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+  if(ready(img)){
+    ctx.save();
+    if(necro.hurt > 0 && Math.floor(necro.hurt/2)%2===0){ ctx.filter='brightness(1.9)'; }
+    ctx.drawImage(img, necro.x, necro.y + hoverY, necro.w, necro.h);
+    ctx.restore();
+  }
   if(necro.castFlash>0) necro.castFlash-=16;
-  const barW=200, barH=10, p = necroHp/25;
-  ctx.fillStyle='#333'; ctx.fillRect(necro.x, necro.y-16, barW, barH);
-  ctx.fillStyle='#5af'; ctx.fillRect(necro.x, necro.y-16, Math.max(0,barW*p), barH);
-  ctx.strokeStyle='#fff'; ctx.strokeRect(necro.x, necro.y-16, barW, barH);
+  if(necro.hurt>0) necro.hurt--;
+  const barW=200, barH=10, p = Math.max(0, Math.min(1, necroHp/25));
+  const barX = Math.round(necro.x + necro.w/2 - barW/2);
+  ctx.fillStyle='#333'; ctx.fillRect(barX, necro.y-16, barW, barH);
+  ctx.fillStyle='#78b4ff'; ctx.fillRect(barX, necro.y-16, Math.floor(barW*p), barH);
+  ctx.strokeStyle='#fff'; ctx.strokeRect(barX, necro.y-16, barW, barH);
   // name
   ctx.fillStyle='#fff'; ctx.font='18px monospace'; ctx.textAlign='center'; ctx.fillText(t('boss.necromancer'), necro.x+necro.w/2, necro.y-26);
   for(let ai=arrows.length-1; ai>=0; ai--){
     const a=arrows[ai];
     if(a.x<necro.x+necro.w && a.x+a.w>necro.x && a.y<necro.y+necro.h && a.y+a.h>necro.y){
-      arrows.splice(ai,1); necroHp--; spawnSparks(necro.x+necro.w/2,necro.y+necro.h/2,10);
-      if(necroHp<=0){ startBanditPostBoss(); return; }
+      arrows.splice(ai,1); necroHp--; necro.hurt=12; playHit(); spawnSparks(necro.x+necro.w/2,necro.y+necro.h/2,10);
+      if(necroHp<=0){ triggerShake(10, 420); startBanditPostBoss(); return; }
     }
   }
 }
@@ -1916,11 +2181,18 @@ function startBanditPostBoss(){
 function drawBanditPostBoss(){
   drawScrollingBG(bgBandit, scrollBandY);
   drawBanditCampfire(scrollBandY);
-  // freeze the boss sprite on the ground
+  // fallen necromancer lying on the grass
   if(necro){
-    drawShadow(necro.x, necro.y, necro.w, necro.h, 0.90, 0.22, 10);
+    drawShadow(necro.x, necro.y + necro.h*0.18, necro.w, necro.h*0.65, 0.95, 0.35, 0, 0.55);
     const img = necroIdle[0];
-    if(ready(img)) ctx.drawImage(img, necro.x, necro.y, necro.w, necro.h);
+    if(ready(img)){
+      ctx.save();
+      ctx.translate(necro.x + necro.w/2, necro.y + necro.h*0.62);
+      ctx.rotate(Math.PI * 0.48);
+      ctx.filter = 'brightness(0.82)';
+      ctx.drawImage(img, -necro.w/2, -necro.h/2, necro.w, necro.h);
+      ctx.restore();
+    }
   }
   const speed=3.0;
   // move towards target both by X and Y
@@ -2302,17 +2574,29 @@ function drawGame2(){
   // skels
   skels.forEach(s=>{
     if(s.dead){ const d=(s.kind==='walker'?skelWalkDead:skelShieldDead); if(ready(d)) ctx.drawImage(d,s.x,s.y,s.w,s.h); return; }
-    drawShadow(s.x, s.y, s.w, s.h, 0.85, 0.22, 9);
-    const fr = (s.kind==='walker'? skelWalk[skelFrame] : skelShield[ s.shieldUp ? 1 : skelFrame ]);
+    drawShadow(s.x, s.y, s.w, s.h, 0.54, 0.16, Math.round(s.h*0.08));
+    let fr;
+    if(s.kind==='walker'){
+      if(s.y + s.h > elf.y - 30) fr = skelWalkAtk[1];
+      else if(s.y + s.h > elf.y - 80) fr = skelWalkAtk[0];
+      else fr = skelWalk[Math.floor(s.animPhase||0) % 6];
+    }else{
+      fr = s.shieldUp ? skelShieldBlk[Math.floor((s.shieldT||0)/200) % 2] : skelShield[Math.floor(s.animPhase||0) % 6];
+    }
     if(ready(fr)) ctx.drawImage(fr, s.x, s.y, s.w, s.h);
+    drawMiniHp(s.x, s.y + (s.kind==='walker'?10:0), s.w, s.hp, s.kind==='shield'?3:2);
   });
 
   // archers
   archers.forEach(r=>{
     if(r.dead){ if(ready(skelArcherDead)) ctx.drawImage(skelArcherDead,r.x,r.y,r.w,r.h); return; }
-    drawShadow(r.x, r.y, r.w, r.h, 0.85, 0.22, 9);
-    const fr = (r.shotFlash>0) ? skelArcher[1] : skelArcher[0];
+    drawShadow(r.x, r.y, r.w, r.h, 0.56, 0.16, Math.round(r.h*0.08));
+    let fr;
+    if(r.shotFlash > 180) fr = skelArcherAtk[0];
+    else if(r.shotFlash > 0) fr = skelArcherAtk[1];
+    else fr = skelArcher[Math.floor(r.animPhase||0) % 6];
     if(ready(fr)) ctx.drawImage(fr, r.x, r.y, r.w, r.h);
+    drawMiniHp(r.x, r.y, r.w, r.hp, 2);
   });
 
   // bone shards (glow + core)
@@ -2326,8 +2610,9 @@ function drawGame2(){
     }else{ ctx.fillStyle='#ddd'; ctx.fillRect(p.x,p.y,14,14); }
   });
 
-  // HUD (hearts + kills)
+  // HUD (hearts + progress + kills)
   for(let i=0;i<lives;i++) ctx.drawImage(heartImg,20+i*50,20,40,40);
+  drawLevelProgress(boneDist / (canvas.height * BONE_LOOPS_GOAL), '#9ce3ff');
   ctx.fillStyle='#fff'; ctx.font='24px monospace'; ctx.textAlign='right';
   ctx.fillText(t('ui.total')+totalKills,canvas.width-20,46);
 
@@ -2369,6 +2654,7 @@ if(gameOver){
 function drawGame(){
   // Bug Hive level render (game/boss phases)
   drawScrollingBG(bgImg, scrollBugY);
+  drawBugHiveSpores(scrollBugY);
 
   // elf
   drawElfShadow();
@@ -2385,8 +2671,15 @@ function drawGame(){
 
   // bugs
   bugs.forEach(b=>{
-    drawShadow(b.x, b.y, b.w, b.h, 0.85, 0.22, 9);
-    const fr = bugFr[bugFrame];
+    if(b.dead){
+      drawShadow(b.x, b.y, b.w, b.h, 0.70, 0.50, b.h*0.44, 0.45);
+      if(ready(bugDeadImg)) ctx.drawImage(bugDeadImg, b.x, b.y, b.w, b.h);
+      return;
+    }
+    drawShadow(b.x, b.y, b.w, b.h, 0.78, 0.64, b.h*0.46, 0.52);
+    const fr = (b.spitFlash > 0 && ready(bugSpitImg))
+      ? bugSpitImg
+      : bugFr[Math.floor(b.animPhase || 0) % bugFr.length];
     if(ready(fr)) ctx.drawImage(fr, b.x, b.y, b.w, b.h);
     else { ctx.fillStyle='#0f0'; ctx.fillRect(b.x,b.y,b.w,b.h); }
   });
@@ -2400,22 +2693,50 @@ function drawGame(){
   // boss
   if(phase==='boss' && boss){
     const img = bossCurrentSprite();
-    drawShadow(boss.x, boss.y, boss.w, boss.h, 0.90, 0.22, 10);
+    const t = performance.now() / 1000;
+    const casting = isBossBigCasting();
+    const walkBob = (!bossAppearing && !casting) ? Math.abs(Math.sin(t * 7.5)) * 4.5 : 0;
+    const walkTilt = (!bossAppearing && !casting) ? Math.sin(t * 7.5) * 0.032 : 0;
+    const castJitterX = casting ? Math.sin(t * 42) * 2.5 : 0;
+
+    drawShadow(boss.x, boss.y, boss.w, boss.h, 0.90, 0.24, 10);
+
+    // Acid-green invulnerability shield aura & mouth glow during big cast
+    if(casting){
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const cx = boss.x + boss.w/2, cy = boss.y + boss.h*0.56;
+      const pulse = 0.78 + 0.22 * Math.sin(t * 14);
+      const grd = ctx.createRadialGradient(cx, cy, 14, cx, cy, boss.w*0.56);
+      grd.addColorStop(0, `rgba(165,255,70,${(0.42*pulse).toFixed(3)})`);
+      grd.addColorStop(0.65, `rgba(90,230,40,${(0.18*pulse).toFixed(3)})`);
+      grd.addColorStop(1, 'rgba(60,180,20,0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath(); ctx.arc(cx, cy, boss.w*0.56, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+
     ctx.save();
+    ctx.translate(boss.x + boss.w/2 + castJitterX, boss.y + boss.h/2 - walkBob);
+    ctx.rotate(walkTilt);
     if(boss.hitFlash>0 && Math.floor(boss.hitFlash/3)%2===0){ ctx.filter='brightness(1.85)'; }
-    drawGroundedBossSprite(img, boss.x, boss.y, boss.w, boss.h);
+    drawGroundedBossSprite(img, -boss.w/2, -boss.h/2, boss.w, boss.h);
     ctx.restore();
-    // optional HP bar
+
+    // Centered HP bar
     const barW=220, barH=10, p = Math.max(0, Math.min(1, bossHp/25));
-    ctx.fillStyle='#333'; ctx.fillRect(boss.x, boss.y-16, barW, barH);
-    ctx.fillStyle='#e55'; ctx.fillRect(boss.x, boss.y-16, Math.floor(barW*p), barH);
-    ctx.strokeStyle=isBossBigCasting()?'#aaff66':'#fff'; ctx.strokeRect(boss.x, boss.y-16, barW, barH);
-    ctx.fillStyle='#fff'; ctx.font='18px monospace'; ctx.textAlign='center';
-    ctx.fillText(t('boss.elitra'), boss.x+boss.w/2, boss.y-26);
+    const barX = Math.round(boss.x + boss.w/2 - barW/2);
+    ctx.fillStyle='#333'; ctx.fillRect(barX, boss.y-16, barW, barH);
+    ctx.fillStyle=casting?'#9be858':'#e55'; ctx.fillRect(barX, boss.y-16, Math.floor(barW*p), barH);
+    ctx.strokeStyle=casting?'#c4ff7a':'#fff'; ctx.strokeRect(barX, boss.y-16, barW, barH);
+    ctx.fillStyle=casting?'#c4ff7a':'#fff'; ctx.font='18px monospace'; ctx.textAlign='center';
+    const bossTitle = casting ? `${t('boss.elitra')} [${t('ui.boss_shield')}]` : t('boss.elitra');
+    ctx.fillText(bossTitle, boss.x+boss.w/2, boss.y-26);
   }
 
   // HUD
   for(let i=0;i<lives;i++) ctx.drawImage(heartImg,20+i*50,20,40,40);
+  if(phase==='game' && !boss) drawLevelProgress(Math.max(bugDist / (canvas.height * BUG_LOOPS_GOAL), bossProg / BOSS_MAX), '#86e85a');
   ctx.fillStyle='#fff'; ctx.font='24px monospace'; ctx.textAlign='right';
   ctx.fillText(t('ui.total')+totalKills,canvas.width-20,46);
 
@@ -2618,7 +2939,7 @@ function drawCredits(){
   ctx.fillText('Tech consulting & QA: Yana (Gemini Neon)', canvas.width/2, 400);
   ctx.fillText('Special thanks: WERTIGU (elf animation)', canvas.width/2, 445);
   ctx.fillText('© 2025', canvas.width/2, 500);
-  ctx.fillText('Click to restart', canvas.width/2, 585);
+  ctx.fillText(t('ui.credits_restart'), canvas.width/2, 585);
   ctx.restore();
 }
 
@@ -2637,6 +2958,23 @@ function loop(ts){
     drawPauseOverlay();
     return;
   }
+
+  if(fireHeld()) tryShoot();
+
+  const now = performance.now();
+  let shaking = false;
+  if(now < shakeUntil){
+    const remain = (shakeUntil - now) / 260;
+    const mag = shakeMag * Math.min(1, remain);
+    const ox = (Math.random() * 2 - 1) * mag;
+    const oy = (Math.random() * 2 - 1) * mag;
+    ctx.save();
+    ctx.translate(ox, oy);
+    shaking = true;
+  }else{
+    shakeMag = 0;
+  }
+
   if(phase==='menu') drawMenu();
   else if(phase==='story') drawStory();
   else if(phase==='game2'){ update(); drawGame2(); }
@@ -2651,11 +2989,59 @@ function loop(ts){
   else if(phase==='gallery'){ drawGallery(); }
   else if(phase==='creators'){ drawCreators(); }
   else if(phase==='credits'){ drawCredits(); }
+
+  if(shaking) ctx.restore();
+  if(isBattlePhase()) drawHitVignette();
+
   updateTransition();
   drawTransitionOverlay();
   if(isBattlePhase() && !transitioning && !gameOver){ capturePauseFrame(); }
 }
 requestAnimationFrame(loop);
+
+/* ── retry current level (checkpoint on Game Over) ── */
+function retryCurrentLevel(){
+  const targetPhase = phase;
+  setPaused(false);
+  resetTransitions();
+  gameOver=false; bossGraceUntil=0; invincibleUntil=0; shakeUntil=0; shakeMag=0; hitVignetteUntil=0;
+  lives=5; lastShot=0; keys={};
+  arrows.length=0; bugs.length=0; spits.length=0; sparks.length=0; heartFx=null;
+  skels.length=0; archers.length=0; boneShots.length=0;
+  knights.length=0; rogues.length=0; thrownDaggers.length=0; mages.length=0; fireballs.length=0;
+  elf.x=Math.floor(canvas.width/2 - elf.w/2); elf.y=canvas.height - elf.h - 30; elf.img=elfR; elf.face='R'; elf.shootFX={active:false, t0:0, until:0};
+
+  clearInterval(_skelSpawnId); clearInterval(_bugSpawnId); clearInterval(_banditSpawnId);
+  _skelSpawnId=setInterval(_skelSpawnFn, 2000);
+  _bugSpawnId=setInterval(_bugSpawnFn, 1000);
+  _banditSpawnId=setInterval(_banditSpawnFn, 1400);
+
+  resetAllAudio();
+
+  if(targetPhase==='game2'){
+    scrollBoneY=0; boneDist=0; skelKills=0;
+    phase='game2';
+    fade(musLevel1, .4);
+  }else if(targetPhase==='necroBoss'){
+    banditSpawnsStopped=true; necro=null; necroIntro=null; banditAfter=null;
+    startNecro();
+  }else if(targetPhase==='bandits' || targetPhase==='banditPostBoss'){
+    banditDist=0; scrollBandY=0; banditSpawnsStopped=false; lastRogueSpawn=0;
+    necro=null; necroIntro=null; banditAfter=null;
+    phase='bandits';
+    fade(musLevel2, .4);
+  }else if(targetPhase==='boss'){
+    boss=null; bossHp=25; bossAppearing=true; phase='game';
+    startBoss();
+  }else if(targetPhase==='game'){
+    scrollBugY=0; bugDist=0; bugCnt=0; score=0; bossProg=0;
+    boss=null; bossHp=25; bossAppearing=true;
+    phase='game';
+    fade(musGame, .4);
+  }else{
+    resetGame();
+  }
+}
 
 /* ── reset ── */
 function resetGame(){

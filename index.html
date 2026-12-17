@@ -472,23 +472,18 @@ function drawElfAnimated(){
   }
 
   if(ready(img)){
-    // blink when invincible
-    const isInvincible = performance.now() < invincibleUntil;
-    if(isInvincible && Math.floor(performance.now()/80) % 2 === 0){
-      ctx.save(); ctx.globalAlpha = 0.3;
-    }
+    // blink when invincible (capture once so save/restore always match)
+    const blink = (now < invincibleUntil) && (Math.floor(now/80) % 2 === 0);
+    ctx.save();
+    if(blink) ctx.globalAlpha = 0.3;
     if(elf.face==='R'){
       ctx.drawImage(img, elf.x, elf.y, elf.w, elf.h);
     }else{
-      ctx.save();
       ctx.translate(elf.x + elf.w, 0);
       ctx.scale(-1, 1);
       ctx.drawImage(img, 0, elf.y, elf.w, elf.h);
-      ctx.restore();
     }
-    if(isInvincible && Math.floor(performance.now()/80) % 2 === 0){
-      ctx.restore();
-    }
+    ctx.restore();
   }
 
   // remember last position
@@ -1973,7 +1968,7 @@ function drawBandits(){
   });
 
   // knights
-  knights.forEach(k=>{ if(k.dead){ if(ready(knightDead)) ctx.drawImage(knightDead, k.x, k.y, k.w, k.h); return; }
+  knights.forEach(k=>{ if(k.dead){ drawShadow(k.x, k.y, k.w, k.h, 0.72, 0.20, Math.round(k.h*0.16), 0.42); if(ready(knightDead)) ctx.drawImage(knightDead, k.x, k.y, k.w, k.h); return; }
     drawShadow(k.x, k.y, k.w, k.h, 0.56, 0.16, Math.round(k.h*0.11));
     let fr;
     if(k.y + k.h > elf.y - 35) fr = knightAtk[1];
@@ -1984,7 +1979,7 @@ function drawBandits(){
   });
 
   // rogues
-  rogues.forEach(r=>{ if(r.dead){ if(ready(rogueDead)) ctx.drawImage(rogueDead, r.x, r.y, r.w, r.h); return; }
+  rogues.forEach(r=>{ if(r.dead){ drawShadow(r.x, r.y, r.w, r.h, 0.62, 0.22, Math.round(r.h*0.14), 0.40); if(ready(rogueDead)) ctx.drawImage(rogueDead, r.x, r.y, r.w, r.h); return; }
     drawShadow(r.x, r.y, r.w, r.h, 0.58, 0.18, Math.round(r.h*0.07));
     let fr;
     if(r.castFlash > 180) fr = rogueAtk[0];
@@ -1998,7 +1993,7 @@ function drawBandits(){
   thrownDaggers.forEach(d=>{ if(ready(daggerImg)) ctx.drawImage(daggerImg, d.x, d.y, d.w, d.h); else { ctx.fillStyle='#ccc'; ctx.fillRect(d.x,d.y,d.w,d.h); } });
 
   // mages
-  mages.forEach(m=>{ if(m.dead){ if(ready(mageDead)) ctx.drawImage(mageDead, m.x, m.y, m.w, m.h); return; }
+  mages.forEach(m=>{ if(m.dead){ drawShadow(m.x, m.y, m.w, m.h, 0.60, 0.18, Math.round(m.h*0.11), 0.40); if(ready(mageDead)) ctx.drawImage(mageDead, m.x, m.y, m.w, m.h); return; }
     drawShadow(m.x, m.y, m.w, m.h, 0.62, 0.16, Math.round(m.h*0.06));
     let fr;
     if(m.castFlash > 200) fr = mageCast[0];
@@ -2573,7 +2568,7 @@ function drawGame2(){
 
   // skels
   skels.forEach(s=>{
-    if(s.dead){ const d=(s.kind==='walker'?skelWalkDead:skelShieldDead); if(ready(d)) ctx.drawImage(d,s.x,s.y,s.w,s.h); return; }
+    if(s.dead){ drawShadow(s.x, s.y, s.w, s.h, 0.68, 0.20, Math.round(s.h*0.14), 0.40); const d=(s.kind==='walker'?skelWalkDead:skelShieldDead); if(ready(d)) ctx.drawImage(d,s.x,s.y,s.w,s.h); return; }
     drawShadow(s.x, s.y, s.w, s.h, 0.54, 0.16, Math.round(s.h*0.08));
     let fr;
     if(s.kind==='walker'){
@@ -2589,7 +2584,7 @@ function drawGame2(){
 
   // archers
   archers.forEach(r=>{
-    if(r.dead){ if(ready(skelArcherDead)) ctx.drawImage(skelArcherDead,r.x,r.y,r.w,r.h); return; }
+    if(r.dead){ drawShadow(r.x, r.y, r.w, r.h, 0.66, 0.20, Math.round(r.h*0.14), 0.40); if(ready(skelArcherDead)) ctx.drawImage(skelArcherDead,r.x,r.y,r.w,r.h); return; }
     drawShadow(r.x, r.y, r.w, r.h, 0.56, 0.16, Math.round(r.h*0.08));
     let fr;
     if(r.shotFlash > 180) fr = skelArcherAtk[0];
@@ -2693,11 +2688,11 @@ function drawGame(){
   // boss
   if(phase==='boss' && boss){
     const img = bossCurrentSprite();
-    const t = performance.now() / 1000;
+    const bossSec = performance.now() / 1000;
     const casting = isBossBigCasting();
-    const walkBob = (!bossAppearing && !casting) ? Math.abs(Math.sin(t * 7.5)) * 4.5 : 0;
-    const walkTilt = (!bossAppearing && !casting) ? Math.sin(t * 7.5) * 0.032 : 0;
-    const castJitterX = casting ? Math.sin(t * 42) * 2.5 : 0;
+    const walkBob = (!bossAppearing && !casting) ? Math.abs(Math.sin(bossSec * 7.5)) * 4.5 : 0;
+    const walkTilt = (!bossAppearing && !casting) ? Math.sin(bossSec * 7.5) * 0.032 : 0;
+    const castJitterX = casting ? Math.sin(bossSec * 42) * 2.5 : 0;
 
     drawShadow(boss.x, boss.y, boss.w, boss.h, 0.90, 0.24, 10);
 
@@ -2706,7 +2701,7 @@ function drawGame(){
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       const cx = boss.x + boss.w/2, cy = boss.y + boss.h*0.56;
-      const pulse = 0.78 + 0.22 * Math.sin(t * 14);
+      const pulse = 0.78 + 0.22 * Math.sin(bossSec * 14);
       const grd = ctx.createRadialGradient(cx, cy, 14, cx, cy, boss.w*0.56);
       grd.addColorStop(0, `rgba(165,255,70,${(0.42*pulse).toFixed(3)})`);
       grd.addColorStop(0.65, `rgba(90,230,40,${(0.18*pulse).toFixed(3)})`);
@@ -2806,6 +2801,7 @@ function drawPostBoss(){
 /* ── reunion: встреча и объятия ── */
 function startReunion(){
   phase='reunion';
+  shakeUntil=0; shakeMag=0; hitVignetteUntil=0;
   arrows.length=0; bugs.length=0; spits.length=0; sparks.length=0; heartFx=null; skels.length=0; archers.length=0; boneShots.length=0; skelKills=0; lvlFade=0; lvlFadeDir=0; knights.length=0; rogues.length=0; thrownDaggers.length=0; mages.length=0; fireballs.length=0; banditDist=0; scrollBandY=0; necro=null; necroIntro=null;
   const meetY=Math.floor(canvas.height*0.58);
   reunion={mode:'runToMeet', speed:3.2, meetY, kat:{x:Math.floor(elf.x+elf.w/2-24), y:-64, w:48, h:48}, hugT:0};
@@ -2928,17 +2924,19 @@ function drawEndSlides(){
 function drawCredits(){
   ctx.save();
   ctx.fillStyle='#000'; ctx.fillRect(0,0,canvas.width,canvas.height);
-  const t=(performance.now()/1000)%2, pulse=0.85+0.15*Math.sin(t*Math.PI);
+  const pulseT=(performance.now()/1000)%2, pulse=0.85+0.15*Math.sin(pulseT*Math.PI);
   ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-  ctx.font=`${Math.floor(42*pulse)}px monospace`; ctx.fillText('THE END', canvas.width/2, 140);
+  ctx.font=`bold ${Math.floor(42*pulse)}px monospace`; ctx.fillText('THE END', canvas.width/2, 140);
   ctx.font='24px monospace';
   ctx.fillText('Idea & Inspiration: Katarina', canvas.width/2, 260);
   ctx.fillText('Code: Miriel (GPT-5.1 Thinking)', canvas.width/2, 305);
   ctx.fillText('Art: Miriel (GPT-4o)', canvas.width/2, 350);
-  ctx.font='22px monospace';
+  ctx.font='bold 21px monospace';
   ctx.fillText('Tech consulting & QA: Yana (Gemini Neon)', canvas.width/2, 400);
   ctx.fillText('Special thanks: WERTIGU (elf animation)', canvas.width/2, 445);
-  ctx.fillText('© 2025', canvas.width/2, 500);
+  ctx.font='22px monospace';
+  ctx.fillText('© 2025', canvas.width/2, 505);
+  ctx.font='bold 22px monospace';
   ctx.fillText(t('ui.credits_restart'), canvas.width/2, 585);
   ctx.restore();
 }
@@ -2953,6 +2951,9 @@ function loop(ts){
   if(dt < TARGET_FRAME_MS - 0.5) return;
   lastFrameTime = ts - Math.min(dt % TARGET_FRAME_MS, TARGET_FRAME_MS);
 
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.globalAlpha = 1;
+  ctx.filter = 'none';
   ctx.clearRect(0,0,canvas.width,canvas.height);
   if(isPaused && isBattlePhase()){
     drawPauseOverlay();
@@ -2975,22 +2976,24 @@ function loop(ts){
     shakeMag = 0;
   }
 
-  if(phase==='menu') drawMenu();
-  else if(phase==='story') drawStory();
-  else if(phase==='game2'){ update(); drawGame2(); }
-  else if(phase==='bandits'){ updateBandits(); drawBandits(); }
-  else if(phase==='necroBoss'){ updateBandits(); drawBandits(); }
-  else if(phase==='banditPostBoss'){ drawBanditPostBoss(); }
-  else if(phase==='game'||phase==='boss'){ update(); drawGame(); }
-  else if(phase==='postBoss'){ drawPostBoss(); }
-  else if(phase==='reunion'){ drawReunion(); }
-  else if(phase==='endSlides'){ drawEndSlides(); }
-  else if(phase==='settings'){ drawSettings(); }
-  else if(phase==='gallery'){ drawGallery(); }
-  else if(phase==='creators'){ drawCreators(); }
-  else if(phase==='credits'){ drawCredits(); }
-
-  if(shaking) ctx.restore();
+  try{
+    if(phase==='menu') drawMenu();
+    else if(phase==='story') drawStory();
+    else if(phase==='game2'){ update(); drawGame2(); }
+    else if(phase==='bandits'){ updateBandits(); drawBandits(); }
+    else if(phase==='necroBoss'){ updateBandits(); drawBandits(); }
+    else if(phase==='banditPostBoss'){ drawBanditPostBoss(); }
+    else if(phase==='game'||phase==='boss'){ update(); drawGame(); }
+    else if(phase==='postBoss'){ drawPostBoss(); }
+    else if(phase==='reunion'){ drawReunion(); }
+    else if(phase==='endSlides'){ drawEndSlides(); }
+    else if(phase==='settings'){ drawSettings(); }
+    else if(phase==='gallery'){ drawGallery(); }
+    else if(phase==='creators'){ drawCreators(); }
+    else if(phase==='credits'){ drawCredits(); }
+  }finally{
+    if(shaking) ctx.restore();
+  }
   if(isBattlePhase()) drawHitVignette();
 
   updateTransition();
@@ -3048,7 +3051,7 @@ function resetGame(){
   scrollBoneY=0; scrollBugY=0; boneDist=0; 
   setPaused(false);
   resetTransitions();
-  gameOver=false; bossGraceUntil=0; invincibleUntil=0;
+  gameOver=false; bossGraceUntil=0; invincibleUntil=0; shakeUntil=0; shakeMag=0; hitVignetteUntil=0;
 
   // clear and recreate spawn intervals to prevent stacking
   clearInterval(_skelSpawnId); clearInterval(_bugSpawnId); clearInterval(_banditSpawnId);
